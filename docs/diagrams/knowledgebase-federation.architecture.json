@@ -1,0 +1,694 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "KnowledgeBase — Koine (federation) (source-mapped at b546c15)",
+    "subtitle": "How one cosmos resolves another cosmos's refs — and what it may read, ask for and author across that boundary",
+    "output": "docs/diagrams/knowledgebase-federation.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/TcdUqkZZZ/kosmos.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "b546c1586bc07106f93e7b903f90ec8321372242"
+    }
+  },
+  "components": [
+    {
+      "id": "store-koine-config",
+      "type": "backend",
+      "label": "Koine config",
+      "sublabel": "KB_KOINE_EDN · boot-fatal",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/store/koine.clj",
+          "line": 10,
+          "end_line": 35,
+          "label": "inline-or-file EDN, :policy + :trust"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store/koine.clj",
+          "line": 50,
+          "end_line": 66,
+          "label": "handler-from-config; snapshot per boot"
+        },
+        {
+          "path": "src/clojure/knowledgebase/cosmos_id.clj",
+          "line": 28,
+          "end_line": 36,
+          "label": "every registry key is a CosmosId"
+        }
+      ],
+      "pos": [
+        40,
+        70
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "koine-policies",
+      "type": "backend",
+      "label": "Disclosure policy",
+      "sublabel": ":default denies payload",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/koine.clj",
+          "line": 70,
+          "end_line": 77,
+          "label": "policy as data"
+        },
+        {
+          "path": "src/clojure/knowledgebase/koine.clj",
+          "line": 114,
+          "end_line": 127,
+          "label": "allow-all vs default"
+        }
+      ],
+      "pos": [
+        540,
+        70
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "koine-trust",
+      "type": "security",
+      "label": "TRUST axis",
+      "sublabel": ":untrusted < :link",
+      "tag": "committed at this revision",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/koine.clj",
+          "line": 128,
+          "end_line": 160,
+          "label": "orthogonal axis + typed refusal"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store/koine.clj",
+          "line": 78,
+          "end_line": 93,
+          "label": "per-peer tier from config"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 1913,
+          "end_line": 1915,
+          "label": "the gate runs before any work"
+        }
+      ],
+      "pos": [
+        790,
+        70
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "ref-grammar",
+      "type": "backend",
+      "label": "Ref grammar",
+      "sublabel": "bare topos LOCAL · kosmos:K:T GLOBAL",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/ref.clj",
+          "line": 4,
+          "end_line": 6,
+          "label": "LOCAL / GLOBAL / span forms"
+        },
+        {
+          "path": "src/clojure/knowledgebase/ref.clj",
+          "line": 13,
+          "end_line": 17,
+          "label": "the grammar regexes"
+        },
+        {
+          "path": "src/clojure/knowledgebase/ref.clj",
+          "line": 30,
+          "end_line": 48,
+          "label": "parse, ::invalid"
+        }
+      ],
+      "pos": [
+        40,
+        290
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "koine-core",
+      "type": "backend",
+      "label": "Koine core (pure)",
+      "sublabel": "resolve · project-window",
+      "tag": "F2a",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/koine.clj",
+          "line": 164,
+          "end_line": 178,
+          "label": "CosmosHandler — the adapter seam"
+        },
+        {
+          "path": "src/clojure/knowledgebase/koine.clj",
+          "line": 78,
+          "end_line": 98,
+          "label": "every fetched piece is VERIFIED before admission"
+        },
+        {
+          "path": "src/clojure/knowledgebase/koine.clj",
+          "line": 460,
+          "end_line": 474,
+          "label": "resolve"
+        }
+      ],
+      "pos": [
+        540,
+        210
+      ],
+      "size": [
+        200,
+        92
+      ]
+    },
+    {
+      "id": "local-cosmos",
+      "type": "backend",
+      "label": "Served cosmos",
+      "sublabel": "local pieces + window",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/cosmos.clj",
+          "line": 27,
+          "end_line": 44,
+          "label": "admit / admit-all"
+        },
+        {
+          "path": "src/clojure/knowledgebase/cosmos.clj",
+          "line": 157,
+          "end_line": 181,
+          "label": "merge-koine: origins union · side maps"
+        },
+        {
+          "path": "src/clojure/knowledgebase/cosmos.clj",
+          "line": 202,
+          "end_line": 240,
+          "label": "merge-cosmoi: a topos conflict throws"
+        }
+      ],
+      "pos": [
+        790,
+        310
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "mcp-adapter",
+      "type": "backend",
+      "label": "MCP adapter",
+      "sublabel": "kb_resolve · resolve-then-link",
+      "tag": "composition root",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 151,
+          "end_line": 158,
+          "label": "kb_resolve tool schema"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 1826,
+          "end_line": 1834,
+          "label": "report-only vs materialize"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 1881,
+          "end_line": 1889,
+          "label": "pre-resolve global link ends"
+        }
+      ],
+      "pos": [
+        40,
+        410
+      ],
+      "size": [
+        220,
+        92
+      ]
+    },
+    {
+      "id": "identity-gate",
+      "type": "backend",
+      "label": "Identity gate (P1 + P2)",
+      "sublabel": "verified actor · grants",
+      "tag": "feeds the provenance",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 2028,
+          "end_line": 2038,
+          "label": "effective-actor: the tool-call gate"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store/principals.clj",
+          "line": 38,
+          "end_line": 45,
+          "label": "KB_PRINCIPALS_EDN → Prosopon table"
+        },
+        {
+          "path": "src/clojure/knowledgebase/identity.clj",
+          "line": 419,
+          "end_line": 438,
+          "label": "verify-request: typed refusals, replay"
+        }
+      ],
+      "pos": [
+        290,
+        560
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "ranking-f2c2",
+      "type": "backend",
+      "label": "Shard ranking (F2c2)",
+      "sublabel": "vector-free oracle · RRF",
+      "tag": "exists · unwired",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/koine/ranking.clj",
+          "line": 37,
+          "end_line": 43,
+          "label": "shard policy data (F2d's slot)"
+        },
+        {
+          "path": "src/clojure/knowledgebase/koine/ranking.clj",
+          "line": 62,
+          "end_line": 68,
+          "label": "nothing here is wired to MCP"
+        },
+        {
+          "path": "src/clojure/knowledgebase/koine/ranking.clj",
+          "line": 214,
+          "end_line": 231,
+          "label": "rrf; unavailable shards are flagged"
+        }
+      ],
+      "pos": [
+        790,
+        610
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "peer-cosmos",
+      "type": "external",
+      "label": "Peer cosmos",
+      "sublabel": "another key-id",
+      "tag": "reached only through a handler",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/koine.clj",
+          "line": 186,
+          "end_line": 206,
+          "label": "mem-handler / local-handler"
+        }
+      ],
+      "pos": [
+        1040,
+        190
+      ],
+      "size": [
+        200,
+        80
+      ]
+    },
+    {
+      "id": "d-grants",
+      "type": "backend",
+      "label": "Grants (P2, local surface)",
+      "sublabel": "an ordinary :grant piece",
+      "tag": "BUILT — local only",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/grant.clj",
+          "line": 2,
+          "end_line": 46,
+          "label": "what a grant is · honest scope"
+        },
+        {
+          "path": "src/clojure/knowledgebase/grant.clj",
+          "line": 236,
+          "end_line": 269,
+          "label": "check: the per-grantee decision"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 2248,
+          "end_line": 2267,
+          "label": "the gate at the tool-call choke point"
+        }
+      ],
+      "pos": [
+        1040,
+        330
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "pinned-model",
+      "type": "backend",
+      "label": "Pinned model identity",
+      "sublabel": "name@sha256(canonical string)",
+      "tag": "shared → retrieval map",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/embedding.clj",
+          "line": 9,
+          "end_line": 27,
+          "label": "why a pinned identity (D2)"
+        },
+        {
+          "path": "src/clojure/knowledgebase/embedding.clj",
+          "line": 75,
+          "end_line": 82,
+          "label": "pinned-id"
+        },
+        {
+          "path": "src/clojure/knowledgebase/embedding.clj",
+          "line": 189,
+          "end_line": 205,
+          "label": "negotiate: typed refusal, no fallback"
+        }
+      ],
+      "pos": [
+        1040,
+        470
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "d-publications",
+      "type": "backend",
+      "label": "Signed publications",
+      "sublabel": "remote backlinks — GATED",
+      "tag": "DESIGN ONLY",
+      "sources": [
+        {
+          "path": "docs/research/koine-syndesmoi.md",
+          "line": 55,
+          "end_line": 83,
+          "label": "the trust tier: declared, not proven"
+        },
+        {
+          "path": "docs/research/koine-syndesmoi.md",
+          "line": 101,
+          "end_line": 118,
+          "label": "publication is opt-in, attributable"
+        }
+      ],
+      "pos": [
+        1290,
+        470
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "d-f2d",
+      "type": "backend",
+      "label": "F2d oracle budget",
+      "sublabel": "per-requester query budget",
+      "tag": "DESIGN ONLY",
+      "sources": [
+        {
+          "path": "docs/research/federation-semantic-sketch.md",
+          "line": 25,
+          "end_line": 56,
+          "label": "D1: the oracle is probeable"
+        }
+      ],
+      "pos": [
+        1040,
+        690
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "d-network",
+      "type": "backend",
+      "label": "Network handler (F2c)",
+      "sublabel": "transport.koine — absent",
+      "tag": "DESIGN ONLY",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/koine.clj",
+          "line": 15,
+          "end_line": 18,
+          "label": "a network handler fits the seam"
+        },
+        {
+          "path": "src/clojure/knowledgebase/koine.clj",
+          "line": 99,
+          "end_line": 105,
+          "label": "deferred: F2c integrity checks"
+        }
+      ],
+      "pos": [
+        1290,
+        330
+      ],
+      "size": [
+        200,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "The Koine boundary — our side: the served cosmos and its resolution seam",
+      "wraps": [
+        "store-koine-config",
+        "koine-policies",
+        "koine-trust",
+        "ref-grammar",
+        "koine-core",
+        "local-cosmos",
+        "mcp-adapter",
+        "identity-gate",
+        "ranking-f2c2"
+      ],
+      "pad": 16
+    }
+  ],
+  "connections": [
+    {
+      "id": "config-to-core",
+      "from": "store-koine-config",
+      "to": "koine-core",
+      "label": "key-id → CosmosHandler"
+    },
+    {
+      "id": "ref-to-core",
+      "from": "ref-grammar",
+      "to": "koine-core",
+      "label": "kosmos:<key-id>:<topos>"
+    },
+    {
+      "id": "policies-to-core",
+      "from": "koine-policies",
+      "to": "koine-core",
+      "label": "policy as data"
+    },
+    {
+      "id": "trust-to-core",
+      "from": "koine-trust",
+      "to": "koine-core",
+      "label": "link-trusted?",
+      "variant": "security"
+    },
+    {
+      "id": "core-to-local",
+      "from": "koine-core",
+      "to": "local-cosmos",
+      "label": "project-window",
+      "variant": "emphasis"
+    },
+    {
+      "id": "core-to-peer",
+      "from": "koine-core",
+      "to": "peer-cosmos",
+      "label": "handler seam",
+      "variant": "dashed"
+    },
+    {
+      "id": "mcp-to-core",
+      "from": "mcp-adapter",
+      "to": "koine-core",
+      "label": "resolve",
+      "variant": "emphasis"
+    },
+    {
+      "id": "mcp-to-identity",
+      "from": "mcp-adapter",
+      "to": "identity-gate",
+      "label": "every mutating call"
+    },
+    {
+      "id": "ranking-to-core",
+      "from": "ranking-f2c2",
+      "to": "koine-core",
+      "label": "F2c2 (unwired)",
+      "variant": "dashed"
+    },
+    {
+      "id": "model-to-ranking",
+      "from": "pinned-model",
+      "to": "ranking-f2c2",
+      "label": "pinned id",
+      "variant": "dashed"
+    },
+    {
+      "id": "grants-to-trust",
+      "from": "d-grants",
+      "to": "koine-trust",
+      "label": "local authority vs peer tier",
+      "variant": "dashed"
+    },
+    {
+      "id": "f2d-to-ranking",
+      "from": "d-f2d",
+      "to": "ranking-f2c2",
+      "label": "F2d budget",
+      "variant": "dashed"
+    },
+    {
+      "id": "network-to-peer",
+      "from": "d-network",
+      "to": "peer-cosmos",
+      "label": "F2c (absent)",
+      "variant": "dashed"
+    },
+    {
+      "id": "publications-to-peer",
+      "from": "d-publications",
+      "to": "peer-cosmos",
+      "label": "signed pubs (F1)",
+      "variant": "dashed"
+    },
+    {
+      "id": "identity-to-core",
+      "from": "identity-gate",
+      "to": "koine-core",
+      "label": "verified actor + :on-behalf-of",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Built at b546c15",
+      "items": [
+        "resolve is PURE: the registry (a plain map, key-id → CosmosHandler) and every cosmos value it reads are untouched; the only non-deterministic input is the wall clock, injectable via :clock (koine.clj:375-401)",
+        "project-window returns a NEW cosmos value holding the local pieces PLUS the fetched remote pieces at their BARE topoi, with the :koine side map: {:root :requester :provenance :refusals} (koine.clj:403-417)",
+        "Handlers ARE the adapter seam — exists? / fetch / links-from / metadata / policy; mem-handler serves a plain cosmos value, local-handler a local one under :allow-all (koine.clj:135-148, 157-177)",
+        "kb_resolve is wired: report-only by default; materialize: true projects the window, MERGES it (cosmos/merge-cosmoi) and admits it to the served cosmos, so remote pieces become ordinary local hyle for search (mcp.clj:1704-1711)",
+        "Cross-cosmos link authoring is wired: a GLOBAL end is pre-resolved, its EXISTENCE confirmed (structural metadata suffices — the :default policy need not allow payload), and the edge is stored at the BARE topos with its origin in :koine-origins (mcp.clj:1759-1800)",
+        "The registry is built at boot from KB_KOINE_EDN — an EDN map, or a path to an EDN file — and the cosmos file behind each key-id is read ONCE, as a snapshot (store/koine.clj:10-34, 49-65)",
+        "The requester a peer is judged by is now DERIVED, not declared: effective-actor verifies a signed envelope and hands koine/resolve {:requester <principal id> :on-behalf-of <delegator|nil>}, which lands in each provenance entry and in the window's :koine side map (mcp.clj:2028-2038, koine.clj:396-398, 419-433)",
+        "A materialized window now also carries the `:authority` side map (the delegation chain of each granted write), unioned per topos like `:koine` — and a `:grant` arriving in a window is refused BEFORE the merge (`:imported-grant`), so a peer's bytes cannot mint a verb here (cosmos.clj:192-200, 202-240; mcp.clj:1846-1849)",
+        "A hostile or merely older handler cannot inject bytes: every fetched piece is re-derived with `dispatch/topos-of` BEFORE it is admitted, and a piece that does not derive its address is a typed refusal in `:refusals` (`:topos-mismatch`), while one whose derivation throws is `:unverifiable` (a dependency the window does not hold) — neither is admitted, given provenance or followed, and the refused bytes still count against `:fetches`/`:bytes` (koine.clj:78-98)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Two orthogonal axes — disclosure vs trust",
+      "items": [
+        "DISCLOSURE says what a peer may READ: the settled :default policy DENIES payload but ALLOWS structural metadata (existence, kind, demiourgos, links), so discovery and citation work while materialization stays a separate permission (koine.clj:63-70, 92-97)",
+        "TRUST says what a peer may ASK FOR: cross-cosmos LINK AUTHORING is an ACT and lives on the trust axis — :untrusted (the default) < :link (koine.clj:100-131)",
+        "The axes are ORTHOGONAL, stated in the code rather than inferred: \"the two axes are ORTHOGONAL\", and \"` :allow-all` never implies trusted\" (koine.clj:105-106)",
+        "The gate runs in the ADAPTER before any work: check-link-trust comes ahead of resolve, and a refusal is the typed value {:insufficient-trust {:peer … :required :link :held …}} — no edge is written (mcp.clj:1791-1793, koine.clj:125-131)",
+        "The LOCAL actor is now cryptographically verified (Ed25519) and locally AUTHORIZED by grants, but the PEER TIER is still OPERATOR-DECLARED: a peer's request is not signed, because no network handler exists and publications are unbuilt. So the tier is a config grant keyed by a peer's key-id, and the code's own honest limit still holds for the bearer token: \"a shared bearer token is not identity\" (koine.clj:108-114)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Five budgets, each independently enforced",
+      "items": [
+        "depth 16 · fetches 256 · bytes 8 MB · wall time 2 s · distinct handlers 8; exhausting ANY one aborts the whole resolution LOUDLY with {:budget-exceeded {:budget <kw> :limit n :actual m}} — never a silently truncated window (koine.clj:201-207, and the docstring at :45-51)",
+        ":fetches and :bytes bound payload materialization; structural metadata is free, but still bounded by depth, handlers and wall time",
+        "Metadata is checked BEFORE payload for every target, which is exactly why an end can be confirmed (and linked, and cited) while its payload stays denied",
+        "Budgets are per-call and overridable: kb_resolve accepts a \"budgets\" object, shallow-merged over the defaults (mcp.clj:153-164)",
+        "Root-ref unresolvability is a HARD error; unresolved TRANSITIVE refs are merely annotated in the result's :refusals and are never fatal"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Provenance cannot live inside a piece",
+      "items": [
+        "A fetched remote piece enters the window at its BARE TOPOS, never its kosmos:-prefixed key, because content addressing makes the topos the identity and the cosmos slot an origin, not part of the name (koine.clj:20-24)",
+        "The :koine side map rides the cosmos MAP — never a piece — so writing provenance cannot change any piece's digest (koine.clj:35-36)",
+        "merge-koine UNIONS origins PER TOPOS into a set (a topos reached from two cosmoi is the same piece), unions refusals by ref, and keeps the first present :root/:requester; merging cosmoi that carry no provenance adds no key at all (cosmos.clj:119-140, 149-151)",
+        "merge-cosmoi treats the SAME topos carrying a DIFFERENT piece as a conflict and throws, never a silent overwrite (cosmos.clj:142-172)",
+        "The pre-rename key is still read: a legacy :federation side map is migrated to :koine at load, so every disk-store restore lands on the current key (cosmos.clj:62-70)"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Designed, not built — the honest boundary at this revision",
+      "items": [
+        "No network handler exists: transport.koine is named as F2c work (koine.clj:15-18) and src/clojure/knowledgebase/transport/ holds only auth.clj, http.clj, noema_client.clj and ort.clj",
+        "No DNS TXT discovery, no signature verification and no redirect/`:remote-cycle` reporting — all F2c, because they need the transport's own integrity checks (koine.clj:99-105). TOPOS-MISMATCH REJECTION IS NO LONGER IN THAT LIST: it landed, as the pre-admission verification above (koine.clj:78-98)",
+        "Remote backlinks are DEFERRED: no remote broadcast and no backlink traversal is built; a handler answers only a piece's OUTWARD links (koine.clj:71-74)",
+        "Signed publications are design-only and explicitly GATED behind signing, which F1 deferred; verifiability is the point — otherwise any peer could inject \"X links to your piece\" (docs/research/koine-syndesmoi.md §5 and §7)",
+        "The F2d per-requester query budget and the \"grants as pieces\" model are design (federation-semantic-sketch.md D1; security-hardening-spec.md §4.2; koine-permission-model.md §6); the ranking oracle that would consume them EXISTS but is UNWIRED (ranking.clj:62-68)",
+        "Grants landed, but a grant does NOT travel: a `:grant` arriving from another cosmos — in a materialized window or among a link end's fetched payloads — is REFUSED at the import boundary with {:imported-grant}, because a peer's bytes must not mint a verb for one of our principals (grant.clj:173-191; koine-permission-model.md §6.0)",
+        "And the DERIVED inclusion index is not crossable BY RULE, not by omission: an authored relation crosses the Koine, a derived one does not, and a reverse index would be the bulk disclosure the inclusion memo forbids — so it stays server-state only, on this side of the boundary (inclusion.clj:6-18; inclusion-design.md §4)"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Identity: verified at the write gate",
+      "items": [
+        "knowledgebase.identity is no longer unwired: P1 derives the actor for every tool call, and koine/resolve threads it into every policy predicate and provenance entry (identity.clj:2-8, 372-392; mcp.clj:2028-2038)",
+        "Two gates, both at that choke point: the IDENTITY gate (effective-actor — an unsigned mutating call refuses {:unauthenticated …} once principals are configured) and, when a grant is in force, the GRANT gate (authority-gate → grant/check, verb = mutating-call?, refusal {:not-granted …}) (mcp.clj:2011-2026, 2044-2059, 1997-2020)",
+        "The initialize params \"requester\" is GONE — a declared requester grants nothing (mcp.clj:2388-2391), and docs/research/identity-model.md now records P0 and P1 as LANDED (identity-model.md:1-6)",
+        "P2 landed after all, on the LOCAL surface: grants are ordinary pieces and one gate in call-tool decides per grantee, with the typed refusal :not-granted — so what remains design-only on that track is cross-cosmos grant evaluation and a persisted audit log (P3) (grant.clj:1-46; koine-permission-model.md:211-244)",
+        "The verified actor is what makes a refusal attributable: provenance names a principal that was proven to hold a key, not a string a caller typed",
+        "The same verified principal also becomes the piece's AUTHOR: `attribute-author` derives `:demiourgos` from the signer and refuses a contradicting claim with {:demiourgos-mismatch}, while the verified key-id rides the ACTOR and is recorded in the `:authority` side map rather than in the piece — a key inside a piece would move its address (mcp.clj:2038-2050, 2142-2213)"
+      ]
+    }
+  ]
+}

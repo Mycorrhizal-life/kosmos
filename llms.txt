@@ -1,0 +1,50 @@
+# KnowledgeBase
+
+> A Xanadu-descended framework for organizing knowledge, written in pure Clojure.
+> Content-addressed pieces (hyle) joined by first-class bidirectional links, arranged
+> into documents that transclude instead of copy, versioned as coexisting editions,
+> served to agents over MCP (stdio or streamable HTTP). Not a document store, not a
+> wiki, not a database: the universe is an immutable value.
+
+## Documentation map
+
+- `README.md` — front door: what it is, why it exists, one-paragraph concept table,
+  scale numbers, quick commands.
+- `docs/WHY.md` — the problem with mainstream systems; Nelson 1965 → Xanadu lineage as
+  living argument; each Greek-named design commitment argued; how tests enforce philosophy.
+- `docs/GUIDE.md` — zero-to-productive: REPL authoring (birth/fork/link/methexis/compose),
+  persistence snapshot-in/out, MCP stdio/HTTP serving, three search modes, custom datatypes.
+  All snippets executed against the repo before publication.
+- `docs/ARCHITECTURE.md` — layer diagram, identity recipe, cosmos value shape, dispatch
+  multimethods, facade/MCP caches and caps, Apeiron SPI + backends, noema/HNSW internals,
+  measured complexity guarantees, enforcement inventory.
+- `docs/MCP.md` — all 27 agent-facing tools with args, return semantics, caps, degradation
+  behavior, persist modes, env-var configuration. Read/write split: 19 reads, 8 writes.
+- `docs/CURATION.md` — the anthology pattern as workflow: discovery →
+  deterministic binding (kb_lookup) → methexis participation → composition
+  → WAL-backed durability; citation manifests via kb_cite.
+- `docs/GLOSSARY.md` — Greek ontology: Cosmos, Topos, Hyle, Syndesmos, Methexis, Ekdosis,
+  Demiourgos, Syntagma, Arkhe, Apeiron, Apothiki, Metabasis, Zetesis, Noema — with roots
+  and code homes.
+- `docs/UAT_RUNBOOK.md` — QA/UAT entry point: deterministic fixture seeder,
+  boot modes + gates, scenario matrix per milestone, expected behaviors,
+  honest known gaps. Findings land in `usertest/SUGGESTIONS.md`.
+- `AGENTS.md` — build/test commands, the repository's working agreements (process rulings,
+  citation rules, attribution) and watch-outs for contributors and coding agents.
+- `docs/ORIENTATION.md` — the codebase map: every namespace and what it owns, the server-state
+  shape, the env vars (moved out of `AGENTS.md` under the 64 KB prompt cap).
+- `docs/handoffs/HANDOFF-LOG.md` — the dated handoff history and the numbered decision
+  register that `AGENTS.md` still cites as its §7 items.
+- `docs/cosmoscli.md` — the `cosmos` CLI: verbs, flags, exit codes, machine I/O.
+- `docs/ROADMAP.md` — phase history P0–P6, revisions v2–v9, and the open work.
+
+## Research archive (honest archaeology)
+
+- `docs/research/enfilade-design.md` — R7 spec: derived-data WID/DSP tree,
+  block persistence, windowed serving; D10-grounded GC decision.
+- `docs/research/nelson-1965-file-structure.md`, `docs/research/xanadu-lineage.md`
+  — the primary-source notes backing WHY.
+- `docs/research/knowledgebase-mapping.md` — concept-to-code mapping against the lineage.
+- `docs/research/mcp-benchmarks.md` — measured MCP surface performance on real corpora.
+- `docs/research/federation-sketch.md` — multi-cosmos direction sketch.
+- `docs/research/llmwiki-fitness.md` — agent-use fitness scenarios and results.

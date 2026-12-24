@@ -1,0 +1,405 @@
+{
+  "server": "http://localhost:7979/mcp",
+  "operations": [
+    {
+      "op": "initialize",
+      "method": "initialize",
+      "rtt_ms": 13.52,
+      "isError": false,
+      "note": "",
+      "id": 1
+    },
+    {
+      "op": "tools/list",
+      "method": "tools/list",
+      "rtt_ms": 11.68,
+      "isError": false,
+      "note": "",
+      "id": 2
+    },
+    {
+      "op": "kb_page",
+      "method": "tools/call",
+      "rtt_ms": 12.96,
+      "isError": false,
+      "note": "",
+      "id": 3,
+      "text_len": 16806,
+      "text_preview": "[[\"0010bf77142dbaf806e16465dd8b363127addde7442a4662869fe6767e36a698\" {:kind :payload, :payload \"The town is the seat of a bishopric dating at least from the 7th century. It has tribunals of first instance and of commerce, training colleges, a communal college, a museum and a library; the three latte"
+    },
+    {
+      "op": "kb_search_lexical",
+      "method": "tools/call",
+      "rtt_ms": 477.15,
+      "isError": false,
+      "note": "",
+      "id": 4,
+      "text_len": 836,
+      "text_preview": "[{:kind :payload, :topos \"43412fdfa7299676fcb2ac1b3eb24a6726f0dbb1df78d26dd007963b04258526\", :score 14.933598950037204, :snippet \"\u2026ain (ccTLD) for the Vatican City State. It is administered by the Vatican Intern\u2026\"} {:kind :payload, :topos \"0011f507f05337aede6fb3736c56878b02f8a34205e972d341e18b4aebb9"
+    },
+    {
+      "op": "kb_search_lexical_repeat_0",
+      "method": "tools/call",
+      "rtt_ms": 475.39,
+      "isError": false,
+      "note": "",
+      "id": 5,
+      "text_len": 1068,
+      "text_preview": "[{:kind :payload, :topos \"fd64f083be851e8f1fbab169b31384518bf5856fbfce55d533365f08069bdece\", :score 45.859562059643956, :snippet \"\u2026n computer science, transclusion is the inclusion of part or all of an electroni\u2026\"} {:kind :payload, :topos \"be402a4d6f40e88e8985c9809c3bc57b22f198c7967e7214c4ca1a77c6ff"
+    },
+    {
+      "op": "kb_search_lexical_repeat_1",
+      "method": "tools/call",
+      "rtt_ms": 487.2,
+      "isError": false,
+      "note": "",
+      "id": 6,
+      "text_len": 1068,
+      "text_preview": "[{:kind :payload, :topos \"fd64f083be851e8f1fbab169b31384518bf5856fbfce55d533365f08069bdece\", :score 45.859562059643956, :snippet \"\u2026n computer science, transclusion is the inclusion of part or all of an electroni\u2026\"} {:kind :payload, :topos \"be402a4d6f40e88e8985c9809c3bc57b22f198c7967e7214c4ca1a77c6ff"
+    },
+    {
+      "op": "kb_search_lexical_repeat_2",
+      "method": "tools/call",
+      "rtt_ms": 465.56,
+      "isError": false,
+      "note": "",
+      "id": 7,
+      "text_len": 1068,
+      "text_preview": "[{:kind :payload, :topos \"fd64f083be851e8f1fbab169b31384518bf5856fbfce55d533365f08069bdece\", :score 45.859562059643956, :snippet \"\u2026n computer science, transclusion is the inclusion of part or all of an electroni\u2026\"} {:kind :payload, :topos \"be402a4d6f40e88e8985c9809c3bc57b22f198c7967e7214c4ca1a77c6ff"
+    },
+    {
+      "op": "kb_hyle_get_real",
+      "method": "tools/call",
+      "rtt_ms": 11.72,
+      "isError": false,
+      "note": "",
+      "id": 8,
+      "text_len": 288,
+      "text_preview": "{:kind :payload, :payload \".va is the Internet country code top-level domain (ccTLD) for the Vatican City State. It is administered by the Vatican Internet Service.\", :demiourgos {:name \"giulia\"}, :ekdosis {:children #{\"27aa94bf54237b9e7627171b84f552c19ce2ab7ad00d3da66d49f1e69ccfdd1c\"}}}"
+    },
+    {
+      "op": "kb_links_from_real",
+      "method": "tools/call",
+      "rtt_ms": 11.42,
+      "isError": false,
+      "note": "",
+      "id": 9,
+      "text_len": 1676,
+      "text_preview": "[\"df7d648df69ce55e1e410339d7b1e038664fedcc4759f7dd180f4639b727657c\" \"47dc2295fa63acbce1f9f05683ca7be8f63832bc7dfd66712a77dbc2608de040\" \"57850ec136af77fa07b34ad206cd1d467584451707aefd4cd60fa5fa3e4dcbd4\" \"179594962ceff94e5b9f48ea0ef730dab6598ddc14908150ee6f2bbdbaea845f\" \"fe2b314d45584ef51a255a8345d231"
+    },
+    {
+      "op": "kb_backlinks_real",
+      "method": "tools/call",
+      "rtt_ms": 12.78,
+      "isError": false,
+      "note": "",
+      "id": 10,
+      "text_len": 19163,
+      "text_preview": "[\"6c907763631f5aef810b680a1d44271bf55eddf8872d7692d91c67b0714d4019\" \"5639a1e17c2edc6d870262d879466b15c1da9279837f5c142a38591bfb6774e0\" \"f0e5184cbcaa88da0b7bebc5b837a998f68210a857f705c7df60f5260417d2ba\" \"ed4009328e02d015463ddd0fc8305b894ca0146603bc02e35667ac247645c35e\" \"77a68b23dd8e9694831dcec87bbeaa"
+    },
+    {
+      "op": "kb_by_author_real",
+      "method": "tools/call",
+      "rtt_ms": 13.46,
+      "isError": false,
+      "note": "",
+      "id": 11,
+      "text_len": 44355,
+      "text_preview": "[\"6c907763631f5aef810b680a1d44271bf55eddf8872d7692d91c67b0714d4019\" \"47df3bd74ec6598a16804dd74bb1d8df1e285abb41ebb6a27cf71ee2e1671dfb\" \"0a746374a4995388db8f75a648556ef5458c18deddd891007698d391aa9b024b\" \"4015119c117c400742017592281c8ea658a57ef8b4be2dd827d169cf4e486db1\" \"bd424a6d9ca0b14a6c1b7982c44ca6"
+    },
+    {
+      "op": "kb_methexis_resolve_real",
+      "method": "tools/call",
+      "rtt_ms": 11.52,
+      "isError": true,
+      "note": "",
+      "id": 12,
+      "text_len": 120,
+      "text_preview": "{:status :error, :cause {:not-methexis-or-not-found \"43412fdfa7299676fcb2ac1b3eb24a6726f0dbb1df78d26dd007963b04258526\"}}"
+    },
+    {
+      "op": "kb_ekdosis_alternatives_real",
+      "method": "tools/call",
+      "rtt_ms": 11.56,
+      "isError": false,
+      "note": "",
+      "id": 13,
+      "text_len": 68,
+      "text_preview": "[\"27aa94bf54237b9e7627171b84f552c19ce2ab7ad00d3da66d49f1e69ccfdd1c\"]"
+    },
+    {
+      "op": "kb_syntagma_render_real",
+      "method": "tools/call",
+      "rtt_ms": 11.49,
+      "isError": false,
+      "note": "",
+      "id": 14,
+      "text_len": 2,
+      "text_preview": "[]"
+    },
+    {
+      "op": "kb_page_after",
+      "method": "tools/call",
+      "rtt_ms": 11.82,
+      "isError": false,
+      "note": "",
+      "id": 15,
+      "text_len": 3327,
+      "text_preview": "[[\"4345e8ea0b587e3e81edcaa29305f8e17ff8d40bc8a865130d11c49c30d1818d\" {:kind :methexis, :source \"ee9e356bc93ca18671fbabb50fb85337574df1eaeb4ff43a8f6d5c9bbd0bb5e1\"}] [\"434750046cddd429078a7d9b3f106abe92eaf20b6359ca60e8ffa9b6fb0a2548\" {:kind :payload, :payload \"In 1991, Oliver Stone's film JFK renewed "
+    },
+    {
+      "op": "kb_admit",
+      "method": "tools/call",
+      "rtt_ms": 12.31,
+      "isError": false,
+      "note": "",
+      "id": 16,
+      "text_len": 253,
+      "text_preview": "{:topos \"79bf14f88a534949ecb234bc0fab2a11d6e411fa8ed3d8f1df8408864230648e\", :piece {:kind :payload, :payload \"Xanadu is a hypertext system designed by Ted Nelson emphasizing transclusion and bidirectional links.\", :demiourgos {:name \"agent-kilo-test\"}}}"
+    },
+    {
+      "op": "kb_admit",
+      "method": "tools/call",
+      "rtt_ms": 11.98,
+      "isError": false,
+      "note": "",
+      "id": 17,
+      "text_len": 248,
+      "text_preview": "{:topos \"ba3f52a18aec33307e4ca9414382c11b13d89d40f5fa1d4489fcf17414d7895d\", :piece {:kind :payload, :payload \"Transclusion means the same content appears knowably in more than one place without duplication.\", :demiourgos {:name \"agent-kilo-test\"}}}"
+    },
+    {
+      "op": "kb_admit",
+      "method": "tools/call",
+      "rtt_ms": 11.52,
+      "isError": false,
+      "note": "",
+      "id": 18,
+      "text_len": 260,
+      "text_preview": "{:topos \"1cdc6333cd8dffb95feda8b80c18a11cde08eb22f5ae49c3fd59eec83d193c55\", :piece {:kind :payload, :payload \"Content addressing assigns each piece a digest derived from its own bytes, enabling tamper-evident identity.\", :demiourgos {:name \"agent-kilo-test\"}}}"
+    },
+    {
+      "op": "kb_link_A_B",
+      "method": "tools/call",
+      "rtt_ms": 11.45,
+      "isError": false,
+      "note": "",
+      "id": 19,
+      "text_len": 146,
+      "text_preview": "{:from \"79bf14f88a534949ecb234bc0fab2a11d6e411fa8ed3d8f1df8408864230648e\", :to \"ba3f52a18aec33307e4ca9414382c11b13d89d40f5fa1d4489fcf17414d7895d\"}"
+    },
+    {
+      "op": "kb_link_A_C",
+      "method": "tools/call",
+      "rtt_ms": 11.4,
+      "isError": false,
+      "note": "",
+      "id": 20,
+      "text_len": 146,
+      "text_preview": "{:from \"79bf14f88a534949ecb234bc0fab2a11d6e411fa8ed3d8f1df8408864230648e\", :to \"1cdc6333cd8dffb95feda8b80c18a11cde08eb22f5ae49c3fd59eec83d193c55\"}"
+    },
+    {
+      "op": "kb_link_B_C",
+      "method": "tools/call",
+      "rtt_ms": 11.36,
+      "isError": false,
+      "note": "",
+      "id": 21,
+      "text_len": 146,
+      "text_preview": "{:from \"ba3f52a18aec33307e4ca9414382c11b13d89d40f5fa1d4489fcf17414d7895d\", :to \"1cdc6333cd8dffb95feda8b80c18a11cde08eb22f5ae49c3fd59eec83d193c55\"}"
+    },
+    {
+      "op": "kb_backlinks_C",
+      "method": "tools/call",
+      "rtt_ms": 11.68,
+      "isError": false,
+      "note": "",
+      "id": 22,
+      "text_len": 135,
+      "text_preview": "[\"ba3f52a18aec33307e4ca9414382c11b13d89d40f5fa1d4489fcf17414d7895d\" \"79bf14f88a534949ecb234bc0fab2a11d6e411fa8ed3d8f1df8408864230648e\"]"
+    },
+    {
+      "op": "kb_compose",
+      "method": "tools/call",
+      "rtt_ms": 12.27,
+      "isError": false,
+      "note": "",
+      "id": 23,
+      "text_len": 102,
+      "text_preview": "{:topos \"353a8dcc238f1be51270bf8c08445f6726c3a0a70120d5393ad3297cb0d539ba\", :title \"Kilo Test Primer\"}"
+    },
+    {
+      "op": "kb_syntagma_render_stx",
+      "method": "tools/call",
+      "rtt_ms": 11.41,
+      "isError": false,
+      "note": "",
+      "id": 24,
+      "text_len": 759,
+      "text_preview": "[{:ref \"79bf14f88a534949ecb234bc0fab2a11d6e411fa8ed3d8f1df8408864230648e\", :piece {:kind :payload, :payload \"Xanadu is a hypertext system designed by Ted Nelson emphasizing transclusion and bidirectional links.\", :demiourgos {:name \"agent-kilo-test\"}}} {:ref \"ba3f52a18aec33307e4ca9414382c11b13d89d40"
+    },
+    {
+      "op": "kb_fork",
+      "method": "tools/call",
+      "rtt_ms": 12.27,
+      "isError": false,
+      "note": "",
+      "id": 25,
+      "text_len": 235,
+      "text_preview": "{:parent \"79bf14f88a534949ecb234bc0fab2a11d6e411fa8ed3d8f1df8408864230648e\", :child \"d81df2e1867de2c2b629814b9d2c5408b99df535f4d5b0317e1e43684bfe9bfd\", :alternatives [\"d81df2e1867de2c2b629814b9d2c5408b99df535f4d5b0317e1e43684bfe9bfd\"]}"
+    },
+    {
+      "op": "kb_by_author_agent",
+      "method": "tools/call",
+      "rtt_ms": 11.5,
+      "isError": false,
+      "note": "",
+      "id": 26,
+      "text_len": 336,
+      "text_preview": "[\"ba3f52a18aec33307e4ca9414382c11b13d89d40f5fa1d4489fcf17414d7895d\" \"79bf14f88a534949ecb234bc0fab2a11d6e411fa8ed3d8f1df8408864230648e\" \"353a8dcc238f1be51270bf8c08445f6726c3a0a70120d5393ad3297cb0d539ba\" \"1cdc6333cd8dffb95feda8b80c18a11cde08eb22f5ae49c3fd59eec83d193c55\" \"d81df2e1867de2c2b629814b9d2c54"
+    },
+    {
+      "op": "kb_search_admitted",
+      "method": "tools/call",
+      "rtt_ms": 471.31,
+      "isError": false,
+      "note": "",
+      "id": 27,
+      "text_len": 1066,
+      "text_preview": "[{:kind :payload, :topos \"fd64f083be851e8f1fbab169b31384518bf5856fbfce55d533365f08069bdece\", :score 45.19538930180916, :snippet \"\u2026n computer science, transclusion is the inclusion of part or all of an electroni\u2026\"} {:kind :payload, :topos \"be402a4d6f40e88e8985c9809c3bc57b22f198c7967e7214c4ca1a77c6ff3"
+    },
+    {
+      "op": "kb_share_subgraph",
+      "method": "tools/call",
+      "rtt_ms": 14.0,
+      "isError": false,
+      "note": "",
+      "id": 28,
+      "text_len": 1567,
+      "text_preview": "{:edn \"{:entries [[\\\"1cdc6333cd8dffb95feda8b80c18a11cde08eb22f5ae49c3fd59eec83d193c55\\\" {:kind :payload, :payload \\\"Content addressing assigns each piece a digest derived from its own bytes, enabling tamper-evident identity.\\\", :demiourgos {:name \\\"agent-kilo-test\\\"}}] [\\\"79bf14f88a534949ecb234bc0fa"
+    },
+    {
+      "op": "kb_search_semantic",
+      "method": "tools/call",
+      "rtt_ms": 484.02,
+      "isError": true,
+      "note": "",
+      "id": 29,
+      "text_len": 105,
+      "text_preview": "{:status :error, :cause \"Cannot invoke \\\"clojure.lang.IFn.invoke(Object)\\\" because \\\"embedder\\\" is null\"}"
+    },
+    {
+      "op": "kb_similar",
+      "method": "tools/call",
+      "rtt_ms": 470.9,
+      "isError": true,
+      "note": "",
+      "id": 30,
+      "text_len": 105,
+      "text_preview": "{:status :error, :cause \"Cannot invoke \\\"clojure.lang.IFn.invoke(Object)\\\" because \\\"embedder\\\" is null\"}"
+    },
+    {
+      "op": "kb_search_hybrid",
+      "method": "tools/call",
+      "rtt_ms": 931.09,
+      "isError": false,
+      "note": "",
+      "id": 31,
+      "text_len": 949,
+      "text_preview": "{:degraded true, :cause \"Cannot invoke \\\"clojure.lang.IFn.invoke(Object)\\\" because \\\"embedder\\\" is null\", :hits [{:kind :payload, :topos \"43412fdfa7299676fcb2ac1b3eb24a6726f0dbb1df78d26dd007963b04258526\", :score 14.934170623615486, :snippet \"\u2026ain (ccTLD) for the Vatican City State. It is administere"
+    },
+    {
+      "op": "kb_admit",
+      "method": "tools/call",
+      "rtt_ms": 11.5,
+      "isError": false,
+      "note": "",
+      "id": 32,
+      "text_len": 180,
+      "text_preview": "{:topos \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", :piece {:kind :payload, :payload \"first payload at fixed topos\", :demiourgos {:name \"agent-kilo-test\"}}}"
+    },
+    {
+      "op": "kb_admit_collision",
+      "method": "tools/call",
+      "rtt_ms": 11.37,
+      "isError": true,
+      "note": "",
+      "id": 33,
+      "text_len": 104,
+      "text_preview": "{:status :error, :cause {:collision \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+    },
+    {
+      "op": "kb_link_missing",
+      "method": "tools/call",
+      "rtt_ms": 11.44,
+      "isError": true,
+      "note": "",
+      "id": 34,
+      "text_len": 107,
+      "text_preview": "{:status :error, :cause {:missing-hyle \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\"}}"
+    },
+    {
+      "op": "kb_compose_badref",
+      "method": "tools/call",
+      "rtt_ms": 11.56,
+      "isError": true,
+      "note": "",
+      "id": 35,
+      "text_len": 102,
+      "text_preview": "{:status :error, :cause {:bad-ref \"deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef\"}}"
+    },
+    {
+      "op": "unknown_method",
+      "method": "bogus/method",
+      "rtt_ms": 11.49,
+      "isError": true,
+      "note": "",
+      "id": 36
+    }
+  ],
+  "metrics": {
+    "tool_count": 15,
+    "page_n20_entries": 15,
+    "page_n20_bytes": 16806,
+    "lexical_vatican_hits": 4,
+    "lexical_vatican_topscore": 14.934,
+    "lexical_search_rtt_ms": {
+      "min": 465.56,
+      "max": 487.2,
+      "mean": 476.05
+    },
+    "links_from_count": 25,
+    "backlinks_count": 286,
+    "by_author_anna_topoi": 662,
+    "page_after_entries": 4,
+    "admitted_topoi": {
+      "A": "79bf14f88a534949ecb234bc0fab2a11d6e411fa8ed3d8f1df8408864230648e",
+      "B": "ba3f52a18aec33307e4ca9414382c11b13d89d40f5fa1d4489fcf17414d7895d",
+      "C": "1cdc6333cd8dffb95feda8b80c18a11cde08eb22f5ae49c3fd59eec83d193c55"
+    },
+    "backlinks_C": {
+      "count": 2,
+      "contains_A": true,
+      "contains_B": true
+    },
+    "syntagma_topos": "353a8dcc238f1be51270bf8c08445f6726c3a0a70120d5393ad3297cb0d539ba",
+    "syntagma_render_contains_ABC": true,
+    "fork_child": "d81df2e1867de2c2b629814b9d2c5408b99df535f4d5b0317e1e43684bfe9bfd",
+    "by_author_agent_count": 5,
+    "search_found_admitted": [],
+    "share_subgraph_count": 4,
+    "share_subgraph_edn_bytes": 1567,
+    "semantic_isError": true,
+    "semantic_cause": "{:status :error, :cause \"Cannot invoke \\\"clojure.lang.IFn.invoke(Object)\\\" because \\\"embedder\\\" is null\"}",
+    "similar_isError": true,
+    "hybrid_degraded": true,
+    "hybrid_isError": false,
+    "collision_isError": true,
+    "collision_cause": "{:status :error, :cause {:collision \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+    "link_missing_isError": true,
+    "compose_badref_isError": true,
+    "unknown_method_code": -32601,
+    "total_ops": 36,
+    "ops_returning_error": 7
+  },
+  "errors": []
+}

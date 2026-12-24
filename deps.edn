@@ -1,0 +1,50 @@
+{:paths ["src/clojure"]
+
+ :deps {;; JSON for the MCP transport (agent-facing llmwiki seam).
+        cheshire/cheshire {:mvn/version "5.13.0"}
+        ;; Jackson is pinned to the lowest patched patch release: cheshire
+        ;; 5.13.0 pulls 2.17.0, which is covered by GHSA-r7wm-3cxj-wff9
+        ;; (patched 2.18.8), GHSA-72hv-8253-57qq (patched 2.18.6) and
+        ;; GHSA-p6pp-m3f8-5c89 / GHSA-7hhh-6rmp-j9qf (patched 2.18.11).
+        ;; All three Jackson artifacts cheshire uses move together at that
+        ;; one patch level so the graph stays internally consistent.
+        com.fasterxml.jackson.core/jackson-core {:mvn/version "2.18.11"}
+        com.fasterxml.jackson.dataformat/jackson-dataformat-smile {:mvn/version "2.18.11"}
+        com.fasterxml.jackson.dataformat/jackson-dataformat-cbor {:mvn/version "2.18.11"}
+        ;; JDBC backend for the SQL Apeiron store.
+        org.xerial/sqlite-jdbc {:mvn/version "3.46.1.3"}
+        ;; HTML parsing for the anagnosis document-format SPI: a real
+        ;; WHATWG-style tree parser (malformed-markup recovery, entity
+        ;; decoding) so the HTML adapter is not a hand-rolled regex extractor.
+        ;; Runtime-only, MIT, no transitive deps. The adapter uses ONLY the
+        ;; pure `Jsoup/parse` entry point — never a URL/File-opening API.
+        org.jsoup/jsoup {:mvn/version "1.23.2"}
+        ;; OnnxRuntime for the bundled IN-PROCESS embedding backend
+        ;; (transport/ort.clj). MIT; ONE artifact that drags its own CPU
+        ;; natives for linux-x64 / linux-aarch64 / osx-aarch64 / win-x64
+        ;; (no macOS-x64, no win-arm64) — no system install, offline after
+        ;; `clojure -P`. See docs/research/embedding-backends.md §7.
+        com.microsoft.onnxruntime/onnxruntime {:mvn/version "1.30.0"}}
+
+ :aliases
+ {:test {:extra-paths ["test"]
+         :extra-deps {io.github.cognitect-labs/test-runner
+                      {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
+         :main-opts ["-m" "cognitect.test-runner"]
+         :exec-fn cognitect.test-runner.api/test}
+
+  :bench {:main-opts ["-m" "knowledgebase.bench"]}
+
+  :mcp {:main-opts ["-m" "knowledgebase.mcp"]}
+
+  ;; the owner's surface: `cosmos` (bin/cosmos), reads through the facade and
+  ;; writes only through the shared enforcement core
+  :cosmoscli {:main-opts ["-m" "knowledgebase.transport.cosmoscli"]}
+
+  ;; nREPL for clojure-mcp (REPL integration + structural editing for agents)
+  :nrepl {:extra-deps {nrepl/nrepl {:mvn/version "1.3.1"}}
+          :main-opts ["-m" "nrepl.cmdline"]}
+
+  :build {:extra-deps {io.github.clojure/tools.build {:git/tag "v0.10.5" :git/sha "2a21b7acb544d3d69de9b674adf99769b8687403"}
+                       slipset/deps-deploy {:mvn/version "0.2.2"}}
+          :ns-default build}}}

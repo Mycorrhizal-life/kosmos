@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KnowledgeBase — diagram atlas (navigational index)</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --ink: #16191d;
+    --muted: #5b636e;
+    --line: #d9dde3;
+    --accent: #1f5f8b;
+    --warn-bg: #fff6e5;
+    --warn-line: #e0c07a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a;
+      --panel: #1c2024;
+      --ink: #e8ebee;
+      --muted: #9aa3ad;
+      --line: #2e343a;
+      --accent: #7fb6dd;
+      --warn-bg: #2a2418;
+      --warn-line: #6b5a2c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 24px 64px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .banner {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 0 0 28px;
+    font-size: 14.5px;
+  }
+  .banner strong { display: block; margin-bottom: 4px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 0 0 18px;
+  }
+  .card h2 { font-size: 19px; margin: 0 0 4px; }
+  .card .purpose { margin: 0 0 14px; }
+  .card .open { font-weight: 600; }
+  a { color: var(--accent); }
+  dl { display: grid; grid-template-columns: 8.5rem 1fr; gap: 2px 12px; margin: 0; font-size: 13.5px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+  footer { color: var(--muted); font-size: 13.5px; margin-top: 28px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.94em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>KnowledgeBase — diagram atlas</h1>
+  <p class="sub">Three source-backed architecture maps of this repository, all pinned to revision <code>a702b3aaa1dd4bafa16737ea283dbcf7d0d9fac9</code>.</p>
+
+  <div class="banner">
+    <strong>This page is a navigational index, not a merged diagram.</strong>
+    It draws nothing and claims nothing about the system. The archify tool used for the maps
+    (v3.0.1) has no compose/portfolio/index/multi-spec command and its <code>Architecture</code>
+    schema has no way to nest one diagram inside another; <code>compare architecture</code> is a
+    structural <em>diff</em> of two revisions, not a merge. So the three maps stay separate
+    standalone artifacts and this page only links them. It is hand-authored: it carries no
+    citation discipline, no delivery receipt and no gate verdict — unlike the three maps, which
+    each print their own provenance and each passed <code>validate</code>, <code>deliver</code>,
+    <code>check</code> and <code>browser-check</code>.
+  </div>
+
+  <div class="card">
+    <h2>Runtime architecture</h2>
+    <p class="purpose">The served runtime: how a request reaches the MCP surface, the pure read/write core, the Apeiron file-and-socket boundary — with one summary node each for Koine and retrieval, pointing at the maps below.</p>
+    <p class="open"><a href="knowledgebase-architecture.html">Open knowledgebase-architecture.html</a></p>
+    <dl>
+      <dt>specification</dt><dd>knowledgebase-architecture.architecture.json · 30073 bytes</dd>
+      <dt>spec sha-256</dt><dd>86c4642832a9e7d2d6eac892ea877f2a1086b2eb4e2600a7f37d8458e0762246</dd>
+      <dt>artifact sha-256</dt><dd>d531d0c0546daae54e252eb74a12f1cdad917ff9791bc31d3624da0df68d9dc8</dd>
+      <dt>artifact size</dt><dd>814474 bytes</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>Koine (federation)</h2>
+    <p class="purpose">How one cosmos resolves another cosmos's refs (<code>kosmos:&lt;key-id&gt;:&lt;topos&gt;</code>) into a window, what a peer may read (disclosure), what it may ask for (trust), and what exists only as design.</p>
+    <p class="open"><a href="knowledgebase-federation.html">Open knowledgebase-federation.html</a></p>
+    <dl>
+      <dt>specification</dt><dd>knowledgebase-federation.architecture.json · 24542 bytes</dd>
+      <dt>spec sha-256</dt><dd>7e54e0df2e01bad9963c198ad2789b3c058a24c25e85c6cd111ae95219828e44</dd>
+      <dt>artifact sha-256</dt><dd>eaded56cf6e4be9c5d74c98a8189d8708f131eaf5e426da4fe5b452058d74a0e</dd>
+      <dt>artifact size</dt><dd>800959 bytes</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>Retrieval</h2>
+    <p class="purpose">How a query finds addresses: lexical (zetesis) and semantic (noema, HNSW) search over derived data that never enters a piece's identity, which document holds a hit (the derived inclusion index, via kb_ask), the two embedding backends behind one pinned-identity SPI, and how retrieval quality is measured.</p>
+    <p class="open"><a href="knowledgebase-retrieval.html">Open knowledgebase-retrieval.html</a></p>
+    <dl>
+      <dt>specification</dt><dd>knowledgebase-retrieval.architecture.json · 21889 bytes</dd>
+      <dt>spec sha-256</dt><dd>c5f94029abcbf54a8d04b963333303a0a3baba474d699583a6b46e35ba71f695</dd>
+      <dt>artifact sha-256</dt><dd>067e181693f221db7c0a58d36a5dd0c37e4c3354a9670eb7fe28862472df248b</dd>
+      <dt>artifact size</dt><dd>786633 bytes</dd>
+    </dl>
+  </div>
+
+  <footer>
+    Every node in the three maps cites repository-relative paths and line ranges at the pinned
+    revision, and each map is a standalone HTML file: no network access, no build step, nothing
+    installed. The maps are an authored representation, not an automatic extraction — the full
+    provenance, commands and deliberate omissions for each are recorded in
+    <a href="README.md">README.md</a>.
+  </footer>
+</main>
+</body>
+</html>

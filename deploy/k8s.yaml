@@ -1,0 +1,131 @@
+# KnowledgeBase on Kubernetes — a minimal, honest deployment.
+#
+#   kubectl apply -f deploy/k8s.yaml
+#
+# BEFORE YOU APPLY: set the token. THE VALUE BELOW IS EMPTY ON PURPOSE.
+# A non-loopback bind is refused when KB_AUTH_TOKEN is nil OR BLANK — so an empty value makes the
+# pod fail loudly at startup instead of serving 0.0.0.0 behind a placeholder string nobody changed
+# (a placeholder is NOT protection: the guard accepts any non-blank token). That refusal is the
+# control working, not a bug. Set a real one:
+#
+#   kubectl create secret generic knowledgebase-auth \
+#     --from-literal=KB_AUTH_TOKEN="$(openssl rand -hex 24)" --dry-run=client -o yaml | kubectl apply -f -
+#
+# The image is `knowledgebase:latest` — build it with `podman build -t knowledgebase .` and make it
+# reachable to your cluster (a registry push, or `kind load` / `minikube image load` for local ones).
+# For anything you care about, pin it: push to your registry and reference it by DIGEST, and pin the
+# Dockerfile's FROM images the same way (`skopeo inspect docker://<image> | jq -r .Digest`).
+#
+# THE COSMOS IS DATA, NOT AN IMAGE. /data is a volume: with no cosmos there the server serves an
+# EMPTY universe (every write tool works, nothing to read), which is a valid start. To have the pod
+# build this repository's own dogfood cosmos on first start, uncomment the initContainer below — it
+# needs ~30 s and writes /data/cosmos.edn. To bring your own, copy it in and set KB_COSMOS to it.
+#
+# THE EMBEDDING MODEL: the image loads it from KB_EMBED_MODEL_CACHE when present, and otherwise
+# degrades to the lexical leg and REPORTS that (:degraded) — it never pretends. Bake it in with
+# `podman build --build-arg WITH_EMBEDDING=1 -t knowledgebase .`, or mount a cache directory with
+# the pinned artifacts (scripts/kb_embed_provision.clj fetches and sha256-verifies them).
+#
+# A GRANT IN THE COSMOS CHANGES WHO CAN READ IT (docs/DOGFOOD.md F30): one in-force :grant piece
+# turns the served cosmos deny-by-default, so a deployment that ships a cosmos containing a grant
+# needs a matching read grant for its callers or configured principals — otherwise its readers see
+# nothing.
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: knowledgebase-auth
+type: Opaque
+stringData:
+  # EMPTY ON PURPOSE — the server refuses to bind 0.0.0.0 without a token (see the header).
+  KB_AUTH_TOKEN: ""
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: knowledgebase-data
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: knowledgebase
+  labels: { app: knowledgebase }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: knowledgebase }
+  strategy:
+    # a single writer owns /data: never let two pods hold the same cosmos
+    type: Recreate
+  template:
+    metadata:
+      labels: { app: knowledgebase }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      # initContainers:
+      #   - name: build-dogfood-cosmos      # ~30 s: this repo's own docs + code as a cosmos
+      #     image: knowledgebase:latest
+      #     command: ["sh","-c"]
+      #     args:
+      #       - |
+      #         set -e
+      #         [ -f /data/cosmos.edn ] && { echo "cosmos exists, not rebuilding"; exit 0; }
+      #         # --dir /data, because the driver's default is target/kb-dogfood/ inside the image
+      #         java -cp "$(cat /app/classpath.txt)" clojure.main -e \
+      #           "(load-file \"scripts/kb_dogfood_build.clj\") ((resolve (quote kb-dogfood-build/-main)) \"--rebuild\" \"--dir\" \"/data\" \"--demiourgos\" \"cluster/init\")"
+      #         java -cp "$(cat /app/classpath.txt)" clojure.main -e \
+      #           "(load-file \"scripts/kb_code_ingest.clj\") ((resolve (quote kb-code-ingest/-main)) \"--author\" \"cluster/init\" \"--cosmos\" \"/data/cosmos.edn\")"
+      #     volumeMounts: [{ name: data, mountPath: /data }]
+      containers:
+        - name: knowledgebase
+          image: knowledgebase:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: mcp, containerPort: 8080 }
+          env:
+            - { name: KB_COSMOS, value: /data/cosmos.edn }
+            # the vector tier rides the VOLUME: a format-3 sidecar keeps index metadata only,
+            # so an ephemeral tier would refill on every restart
+            - { name: KB_VECTOR_STORE, value: /data/vectors }
+            - { name: KB_HTTP_HOST, value: "0.0.0.0" }
+            - { name: KB_HTTP_PORT, value: "8080" }
+            - name: KB_AUTH_TOKEN
+              valueFrom:
+                secretKeyRef: { name: knowledgebase-auth, key: KB_AUTH_TOKEN }
+          volumeMounts:
+            - { name: data, mountPath: /data }
+          # a TCP probe, not an HTTP one: a GET on this transport returns text/event-stream and
+          # would hang a probe. The port answering is the honest signal.
+          readinessProbe:
+            tcpSocket: { port: 8080 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: { port: 8080 }
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          resources:
+            requests: { cpu: "250m", memory: "512Mi" }
+            limits:   { cpu: "2",    memory: "2Gi" }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: knowledgebase-data }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: knowledgebase
+  labels: { app: knowledgebase }
+spec:
+  type: ClusterIP
+  selector: { app: knowledgebase }
+  ports:
+    - { name: mcp, port: 8080, targetPort: 8080 }

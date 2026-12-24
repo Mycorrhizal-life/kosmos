@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# The `cosmos` launcher — the owner's surface.
+#   PATH fix-up (the Clojure CLI is NOT on the default PATH; see
+#   scripts/clojure-path.sh, which resolves it without assuming $HOME is the
+#   operator's home), cd to the repo root, and exec the :cosmoscli alias.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=../scripts/clojure-path.sh
+. "$here/../scripts/clojure-path.sh"
+kb_resolve_clojure
+cd "$here/.."
+exec clojure -M:cosmoscli "$@"

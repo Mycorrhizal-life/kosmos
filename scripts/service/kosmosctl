@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""kosmosctl — local kosmos service control (pilot for the lifecycle product row)"""
+import re, sys, subprocess, os
+
+REG  = os.path.expanduser("~/.config/kosmos/cosmoi.edn")
+SCHED = os.path.expanduser("~/.config/kosmos/schedule.edn")
+CAP = 3  # hot hubs max on a 32G box (~1G each)
+WATERMARK_M = 6000  # boot only if MemAvailable exceeds this (direct-reclaim guard)
+
+def mem_avail():
+    for line in open("/proc/meminfo"):
+        if line.startswith("MemAvailable"):
+            return int(line.split()[1]) // 1024
+    return 0
+
+def entries():
+    txt = open(REG).read()
+    out = {}
+    for kid, body in re.findall(r'"([0-9a-f]{64})" *\{([^}]*)\}', txt):
+        nm = re.search(r':name *"([^"]+)"', body)
+        out[kid] = nm.group(1) if nm else kid[:12]
+    return {v: k for k, v in out.items()}, out  # name->kid, kid->name
+
+def units(state=None):
+    args = ["systemctl", "--user", "list-units", "kosmos@*", "--no-legend", "--plain"]
+    if state: args += [f"--state={state}"]
+    out = subprocess.run(args, capture_output=True, text=True).stdout
+    return set(re.findall(r"kosmos@([0-9a-f]+)\.service", out))
+
+def active_names():
+    ent = entries()[1]
+    hot = units("active")
+    return [(ent.get(k, k[:12]), k) for k in hot]
+
+def status():
+    kids2 = entries()[1]
+    hot = units("active")
+    print(f"{'NAME':<18} {'STATE':<9} KID")
+    for kid, name in sorted(kids2.items(), key=lambda x: x[1]):
+        st = "active" if kid in hot else "cold"
+        print(f"{name:<18} {st:<9} {kid[:16]}…")
+
+def kid_of(q):
+    names, kids = entries()
+    if re.fullmatch(r"[0-9a-f]{64}", q):
+        return q
+    return names.get(q)
+
+def boot(kid, force=False):
+    if not force and len(units("active")) >= CAP:
+        hot = ", ".join(n for n, _ in active_names())
+        print(f"REFUSED: hot-cap {CAP} ({hot}). park/cosmos-plan first, or --force")
+        return 1
+    if not force and mem_avail() < WATERMARK_M:
+        print(f"REFUSED: MemAvailable {mem_avail()}M < watermark {WATERMARK_M}M - the box is reclaim-starved (input freezes). Park a hub or free RAM first.")
+        return 1
+    subprocess.run(["systemctl", "--user", "restart", f"kosmos@{kid}.service"])
+    return 0
+
+def park(kid):
+    subprocess.run(["systemctl", "--user", "stop", f"kosmos@{kid}.service"])
+
+def plan(lane, force=False):
+    txt = open(SCHED).read()
+    m = re.search(r":" + lane + r" *\[([^]]*)\]", txt)
+    want_names = [w.strip() for w in re.findall(r"[A-Za-z0-9_-]+", m.group(1))] if m else []
+    names, kids = entries()
+    want = {names.get(n): n for n in want_names if names.get(n)}
+    hot = units("active")
+    for k in hot - set(want):
+        park(k); print("parked", kids.get(k, k[:12]))
+    for k, n in want.items():
+        if k in hot:
+            print("kept hot", n); continue
+        if not force and len(units("active")) >= CAP:
+            print(f"REFUSED boot {n}: hot-cap {CAP}"); break
+        if boot(k) == 0: print("booted", n)
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0] == "status": return status()
+    cmd = a[0]
+    if cmd == "kid":
+        k = kid_of(a[1]); print(k or ""); return 0 if k else 65
+    if cmd == "attach":
+        k = kid_of(a[1])
+        if not k: print("unknown kosmos", a[1], file=sys.stderr); return 65
+        if k not in units("active"):
+            print(f"{a[1]} is cold - kosmos boot first", file=sys.stderr); return 66
+        print(os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/run/user/1000"), "kosmos", k + ".sock"))
+        return 0
+    if cmd in ("boot", "park"):
+        k = kid_of(a[1])
+        if not k: print("unknown kosmos", a[1], file=sys.stderr); return 65
+        if cmd == "boot":
+            rc = boot(k, force="--force" in a)
+            if rc == 0: print("booting", a[1])
+            return rc
+        park(k); print("parked", a[1]); return 0
+    if cmd == "plan":
+        plan(a[1], force="--force" in a); return 0
+    print("usage: kosmosctl [status|kid|boot|park|plan <lane>|attach <n>]", file=sys.stderr)
+    return 64
+
+sys.exit(main() or 0)

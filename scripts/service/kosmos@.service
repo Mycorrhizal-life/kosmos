@@ -1,0 +1,14 @@
+[Unit]
+Description=Kosmos hub for key-id %i
+[Service]
+Environment=JVM_ARGS=-Xmx2g -XX:MaxRAMPercentage=60
+Environment=KOSMOS_REGISTRY=/home/example/.config/kosmos/cosmoi.edn  # lazy fix e73a7278 enables federation live
+ExecStart=%h/.local/bin/kosmos-serve %i
+Restart=on-failure
+RestartSec=3
+MemoryMax=3G
+MemoryHigh=2600M
+TimeoutStopSec=15
+KillSignal=SIGTERM
+[Install]
+WantedBy=default.target

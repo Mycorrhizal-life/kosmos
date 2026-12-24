@@ -1,0 +1,8 @@
+# keep the build context small and the image reproducible: no derived state, no VCS, no fixtures
+.git
+.gitignore
+target
+usertest
+docs/report/build
+*.edn.noema.edn
+*.log

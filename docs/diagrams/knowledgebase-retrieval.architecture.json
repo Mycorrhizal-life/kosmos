@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "KnowledgeBase — retrieval (source-mapped at 956e67c)",
+    "subtitle": "How a query finds addresses: lexical and semantic search over derived data that never enters a piece's identity — and how the quality claims are measured",
+    "output": "docs/diagrams/knowledgebase-retrieval.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/TcdUqkZZZ/kosmos.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "956e67c92af17da8e24622ba8c4f1cd3b9a1ab18"
+    }
+  },
+  "components": [
+    {
+      "id": "mcp-surface",
+      "type": "backend",
+      "label": "MCP retrieval surface",
+      "sublabel": "kb_search · kb_ask · kb_stats",
+      "tag": "composition root",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 137,
+          "end_line": 148,
+          "label": "kb_search: lexical|semantic|hybrid"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 149,
+          "end_line": 160,
+          "label": "kb_ask: hits WITH attribution"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 1981,
+          "end_line": 2049,
+          "label": "kb_stats: models, coverage, skipped"
+        }
+      ],
+      "pos": [
+        540,
+        70
+      ],
+      "size": [
+        220,
+        92
+      ]
+    },
+    {
+      "id": "embedding-spi",
+      "type": "backend",
+      "label": "EmbeddingBackend SPI",
+      "sublabel": "pinned id · negotiate",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/embedding.clj",
+          "line": 48,
+          "end_line": 56,
+          "label": "the SPI: models / embed"
+        },
+        {
+          "path": "src/clojure/knowledgebase/embedding.clj",
+          "line": 75,
+          "end_line": 82,
+          "label": "pinned-id = name@sha256(canonical)"
+        },
+        {
+          "path": "src/clojure/knowledgebase/embedding.clj",
+          "line": 206,
+          "end_line": 235,
+          "label": "negotiate: typed refusal, no fallback"
+        }
+      ],
+      "pos": [
+        1040,
+        70
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "backend-ollama",
+      "type": "external",
+      "label": "Ollama backend",
+      "sublabel": "nomic-embed-text",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/transport/noema_client.clj",
+          "line": 29,
+          "end_line": 37,
+          "label": "KB_OLLAMA_URL / KB_EMBED_MODEL"
+        },
+        {
+          "path": "src/clojure/knowledgebase/transport/noema_client.clj",
+          "line": 235,
+          "end_line": 248,
+          "label": "OllamaBackend advertises the pin"
+        },
+        {
+          "path": "src/clojure/knowledgebase/transport/noema_client.clj",
+          "line": 81,
+          "end_line": 99,
+          "label": "context-length recovery ladder"
+        }
+      ],
+      "pos": [
+        1040,
+        210
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "backend-onnx",
+      "type": "external",
+      "label": "Bundled ONNX backend",
+      "sublabel": "ORT + pure-Clojure WordPiece",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/transport/ort.clj",
+          "line": 2,
+          "end_line": 17,
+          "label": "in-process, no Ollama dependency"
+        },
+        {
+          "path": "src/clojure/knowledgebase/transport/ort.clj",
+          "line": 803,
+          "end_line": 813,
+          "label": "bundled is the registry DEFAULT"
+        },
+        {
+          "path": "src/clojure/knowledgebase/embedding/wordpiece.clj",
+          "line": 217,
+          "end_line": 224,
+          "label": "encode under an EXPLICIT token budget"
+        }
+      ],
+      "pos": [
+        1290,
+        210
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "zetesis",
+      "type": "backend",
+      "label": "Zetesis (lexical)",
+      "sublabel": "inverted index · and | or | bm25",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/zetesis.clj",
+          "line": 126,
+          "end_line": 148,
+          "label": "index-cosmos: postings + lengths"
+        },
+        {
+          "path": "src/clojure/knowledgebase/zetesis.clj",
+          "line": 172,
+          "end_line": 200,
+          "label": "three lexical policies + a loud refusal"
+        },
+        {
+          "path": "src/clojure/knowledgebase/zetesis.clj",
+          "line": 206,
+          "end_line": 239,
+          "label": "search under an explicit policy"
+        }
+      ],
+      "pos": [
+        290,
+        330
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "noema",
+      "type": "backend",
+      "label": "Noema (semantic)",
+      "sublabel": "cosine · merge-rank",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/noema.clj",
+          "line": 2,
+          "end_line": 20,
+          "label": "derived data; SUGGESTIONS, never links"
+        },
+        {
+          "path": "src/clojure/knowledgebase/noema.clj",
+          "line": 130,
+          "end_line": 160,
+          "label": "merge-rank: weighted intersection"
+        },
+        {
+          "path": "src/clojure/knowledgebase/noema.clj",
+          "line": 191,
+          "end_line": 215,
+          "label": "search-semantic: ANN or exact scan"
+        }
+      ],
+      "pos": [
+        790,
+        330
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "hnsw",
+      "type": "backend",
+      "label": "HNSW (ANN)",
+      "sublabel": "deterministic · exact rescoring",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/noema/hnsw.clj",
+          "line": 2,
+          "end_line": 20,
+          "label": "pure-data graph, exact scores, append-only"
+        },
+        {
+          "path": "src/clojure/knowledgebase/noema/hnsw.clj",
+          "line": 125,
+          "end_line": 143,
+          "label": "Algorithm 4 + keepPrunedConnections"
+        },
+        {
+          "path": "src/clojure/knowledgebase/noema/hnsw.clj",
+          "line": 299,
+          "end_line": 343,
+          "label": "exact rescoring / knn"
+        }
+      ],
+      "pos": [
+        790,
+        470
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "vector-tier",
+      "type": "database",
+      "label": "Durable vector tier",
+      "sublabel": "store.vectier · store.vecstore",
+      "tag": "outside every digest",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/store/vectier.clj",
+          "line": 1,
+          "end_line": 29,
+          "label": "the VectorTier seam: memory-tier | file-tier"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 2417,
+          "end_line": 2451,
+          "label": "build-state selects and reads the tier"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 558,
+          "end_line": 565,
+          "label": "a fill APPENDS to the tier first"
+        }
+      ],
+      "pos": [
+        540,
+        470
+      ],
+      "size": [
+        220,
+        72
+      ]
+    },
+    {
+      "id": "derived-sidecar",
+      "type": "database",
+      "label": "Derived sidecar",
+      "sublabel": "<cosmos>.noema.edn",
+      "tag": "outside every digest",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/store/edn.clj",
+          "line": 9,
+          "end_line": 12,
+          "label": "the sidecar and why it is derived"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store/edn.clj",
+          "line": 56,
+          "end_line": 66,
+          "label": "save-sidecar!: {:format 2 :vectors :ann}"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store/edn.clj",
+          "line": 67,
+          "end_line": 91,
+          "label": "restore-sidecar: independent gating"
+        }
+      ],
+      "pos": [
+        40,
+        330
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "index-cache",
+      "type": "backend",
+      "label": "Index lifecycle",
+      "sublabel": "identity-keyed cache",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 853,
+          "end_line": 884,
+          "label": "ensure-index!: cosmos identity as the key"
+        }
+      ],
+      "pos": [
+        290,
+        470
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "eval-layer",
+      "type": "backend",
+      "label": "Dokimasia (measurement)",
+      "sublabel": "nDCG@k · recall · precision · MRR",
+      "tag": "how quality is auditable",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/dokimasia.clj",
+          "line": 2,
+          "end_line": 23,
+          "label": "PURE evaluation layer"
+        },
+        {
+          "path": "src/clojure/knowledgebase/dokimasia.clj",
+          "line": 202,
+          "end_line": 225,
+          "label": "evaluate: skips unjudgeable queries"
+        },
+        {
+          "path": "scripts/dokimasia_beir.clj",
+          "line": 1,
+          "end_line": 19,
+          "label": "the driver — the only I/O"
+        }
+      ],
+      "pos": [
+        40,
+        610
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "attribution",
+      "type": "backend",
+      "label": "Inclusion & attribution",
+      "sublabel": "a hit + its documents",
+      "tag": "derived · server state",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/inclusion.clj",
+          "line": 112,
+          "end_line": 142,
+          "label": "citations: every document a topos belongs to"
+        },
+        {
+          "path": "src/clojure/knowledgebase/inclusion.clj",
+          "line": 144,
+          "end_line": 149,
+          "label": "attach: a hit plus :citations (additive)"
+        },
+        {
+          "path": "docs/DOGFOOD.md",
+          "line": 672,
+          "end_line": 696,
+          "label": "F5: the crawl it replaced, measured"
+        }
+      ],
+      "pos": [
+        540,
+        610
+      ],
+      "size": [
+        200,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Derived data — never part of a piece's digest",
+      "wraps": [
+        "derived-sidecar",
+        "index-cache",
+        "vector-tier"
+      ],
+      "pad": 16
+    }
+  ],
+  "connections": [
+    {
+      "id": "surface-to-zetesis",
+      "from": "mcp-surface",
+      "to": "zetesis",
+      "label": "lexical · hybrid",
+      "variant": "emphasis"
+    },
+    {
+      "id": "surface-to-noema",
+      "from": "mcp-surface",
+      "to": "noema",
+      "label": "semantic · hybrid",
+      "variant": "emphasis"
+    },
+    {
+      "id": "zetesis-to-cache",
+      "from": "zetesis",
+      "to": "index-cache",
+      "label": "rebuilt on write"
+    },
+    {
+      "id": "noema-to-hnsw",
+      "from": "noema",
+      "to": "hnsw",
+      "label": "knn when :ann",
+      "variant": "dashed"
+    },
+    {
+      "id": "surface-to-spi",
+      "from": "mcp-surface",
+      "to": "embedding-spi",
+      "label": "negotiate (pinned id)"
+    },
+    {
+      "id": "spi-to-ollama",
+      "from": "embedding-spi",
+      "to": "backend-ollama",
+      "label": "out-of-process"
+    },
+    {
+      "id": "spi-to-onnx",
+      "from": "embedding-spi",
+      "to": "backend-onnx",
+      "label": "in-process"
+    },
+    {
+      "id": "surface-to-sidecar",
+      "from": "mcp-surface",
+      "to": "derived-sidecar",
+      "label": "persist / restore"
+    },
+    {
+      "id": "surface-to-vector-tier",
+      "from": "mcp-surface",
+      "to": "vector-tier",
+      "label": "put / get (KB_VECTOR_STORE)"
+    },
+    {
+      "id": "eval-to-surface",
+      "from": "eval-layer",
+      "to": "mcp-surface",
+      "label": "drives the real surface",
+      "variant": "dashed"
+    },
+    {
+      "id": "surface-to-attribution",
+      "from": "mcp-surface",
+      "to": "attribution",
+      "label": "kb_ask",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Derived data never enters identity",
+      "items": [
+        "A piece's identity is sha256(kind|provenance|payload); vectors are DERIVED data and are never part of a payload or digest, so a fill can never change a topos (noema.clj:2-7, store/edn.clj:9-12)",
+        "The sidecar lives NEXT TO the cosmos file and carries the vectors, the ANN graph and the lexical index in one R1 envelope: {:format 2 :vectors {model-id {topos [vector…]}} :ann … :zetesis …} (store/edn.clj:56-66)",
+        "A model id change therefore yields a NEW key and old vectors are simply NOT FOUND rather than silently wrong — the pinned identity is what makes that true (embedding.clj:9-27)",
+        "Restore gates :ann and :zetesis INDEPENDENTLY, so a sidecar carrying only the ANN graph still engages it instead of paying a full rebuild at every boot (store/edn.clj:80-88)",
+        "The lexical index's persistable subset DROPS :texts (it would duplicate every payload string on disk) and rehydrates it by one plain join per piece; hydrate tolerantly returns nil for a foreign shape (zetesis.clj:128-156)",
+        "What the index covers is whatever hyle the served cosmos HOLDS: the lexical index folds every piece's text fields, so remote pieces materialized by kb_resolve {materialize: true} become ordinary local hyle and are searched like any other (zetesis.clj:104, mcp.clj:1369-1374) — the merge itself is the Koine map's subject",
+        "The lexical index now carries a RULE VERSION (`text-rule` 2): a persisted index built under a different extraction rule is REFUSED by `hydrate` and rebuilt once, so envelope markers cannot resurrect matches the current text no longer contains (zetesis.clj:41-49, 142-156; docs/DOGFOOD.md F4)",
+        "The index's `text-rule` version is why a policy or extraction change is safe to persist: the postings carry the rule and `hydrate` REFUSES a payload built under another one, so the caller rebuilds once instead of trusting stale term sets (zetesis.clj:41-49, 142-156)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Suggestions, never structure",
+      "items": [
+        "The semantic layer \"never mutates links or structure\" and its results are auditable SUGGESTIONS (noema.clj:2-7); kb_similar's own description says it is suggestions only and does not create links (mcp.clj:145-152)",
+        "A semantic or hybrid search that cannot reach embeddings DEGRADES to lexical results, LOUDLY flagged :degraded true with the cause — never a silent empty answer (mcp.clj:944-956)",
+        "Partial vector coverage is honest: results come back over the vectors that exist, flagged :indexing with covered/total, and a skipped (unembeddable) topos keeps the flag on even at remaining 0 (mcp.clj:910-920)",
+        "Fills are bounded and chunked: at most *max-fill-per-call* (250) missing topoi per call in chunks of *embed-chunk-size* (16), with a per-text fallback so one bad payload cannot roll back its siblings (mcp.clj:405-423, 417-465)",
+        "The three switches are dynamic and testable: *ann-enabled* (the R1 kill-switch for ANN vs the legacy linear scan), *max-fill-per-call* and *embed-chunk-size* (mcp.clj:405-423)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "The lexical policy axis — opt-in, and named",
+      "items": [
+        "The AND-only behaviour is now ONE policy among three, opt-in per call: `:and` (every term must match; the DEFAULT, and the behaviour the recorded baseline was measured under), `:or` (any term matches, same summed tf-idf) and `:bm25` (any term matches, BM25 tf-saturation + length normalisation) (zetesis.clj:172-184)",
+        "The policy rides the wire: kb_search and kb_ask take `lexical_policy` (the BEIR driver takes `--lexical`), and an unknown name is refused LOUDLY with {:unsupported-lexical-policy} — never a silent fallback, \"because a scoring policy that quietly changes is a scoring policy nobody can compare\" (zetesis.clj:187-200)",
+        "Why opt-in: the sentence-length question that matched nothing (7 hits across 300 SciFact queries, nDCG@10 0.0180) is the evidence the default is kept until the retrieval policy is decided — AND semantics are unchanged for anyone who does not ask otherwise (zetesis.clj:172-184)",
+        "Ranking under `:and` is still summed tf*idf with idf = ln(1 + N/df), ties broken on topos; `:or`/`:bm25` take the union of the terms' postings, and `:bm25` needs the per-document token LENGTHS the index now carries (zetesis.clj:104-127, 206-215)",
+        "Hybrid fusion is still an INTERSECTION by construction: merge-rank takes a weighted sum only over topoi present in BOTH lists, because an absent entry would claim a 0 it never earned (noema.clj:130-141, 152-158)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Approximate discovery, exact scores",
+      "items": [
+        "The graph is PURE DATA: EDN round-trip preserves search, so scores are bit-identical across a restart; the primitive-array kernel lives in a per-computation memo, never in the graph value (hnsw.clj:2-15)",
+        "Levels are DETERMINISTIC, drawn from each topos's own hash, and insertion happens in sorted-key order — the same corpus rebuilds the same graph (hnsw.clj:64-72, 246-262)",
+        "Reported scores are RECOMPUTED exactly from stored vectors after candidate discovery, so an ANN hit is auditable against brute force (hnsw.clj:299-320); the driver binds *ann-enabled* false whenever a QUALITY number is measured (AGENTS.md:2241-2243)",
+        "Link selection follows Algorithm 4 with keepPrunedConnections so a bounded M never strands a node with zero edges, and bidirectional links are pruned ONLY on overflow (hnswlib semantics) (hnsw.clj:125-143, 151-161)",
+        "Membership is APPEND-ONLY: re-defining an indexed topos throws and tells you to rebuild; a deterministic final pass grafts any node stranded outside the entry's layer-0 component via a BFS closure (hnsw.clj:213-243, 264-289)"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "One wire identity for a model",
+      "items": [
+        "pinned-id = <name>@<sha256(canonical string)>, and the canonical string commits to runtime, weights digest, tokenizer/vocab, pooling, normalisation, token budget, dimension and prefixes — the same hash family as a piece topos (embedding.clj:9-27, 75-82)",
+        "The token budget is REQUIRED policy, never a tokenizer default: mxbai's pinned tokenizer.json declares max_length=128 and a tokenizer honouring it silently truncates, so an absent budget is a LOUD :token-budget-not-pinned refusal (embedding.clj:111-119)",
+        "negotiate resolves a served id or refuses with :model-not-pinned / :model-not-served — \"never a silent fallback\", mirroring the dimension-mismatch convention (embedding.clj:189-205)",
+        "The Ollama backend can only advertise a pinned id when a manifest digest is known; without one it advertises the inert <name>@unpinned key, which no pinned request matches (noema_client.clj:223-236, 255-263)",
+        "The bundled backend is the DEFAULT since 2026-10-16, not an opt-in: `default-model-dir` resolves KB_EMBED_ONNX_MODEL_DIR, else the provisioner's conventional cache dir (~/.cache/kb-embed-models/bge-small-en-v1.5-int8, or KB_EMBED_MODEL_CACHE) WHEN IT EXISTS, so a provisioned machine embeds in-process with no env vars; KB_EMBED_ONNX=0 opts out, an explicit dir always wins, and an unprovisioned machine behaves exactly as before (Ollama alone). One stderr line only when an explicit cache root failed to resolve (ort.clj:20-31, 361-370, 774-784)"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "How the numbers were produced",
+      "items": [
+        "Dokimasia is the PURE evaluation layer: graded-gain nDCG@k, recall@k, precision@k and MRR@k, plus evaluate, which reports per-query scores beside the mean and SKIPS queries with no positive judgment instead of scoring them 0 (dokimasia.clj:2-23, 194-217)",
+        "The driver is where ALL the I/O lives: it downloads and sha256-verifies a BEIR dataset, ingests through Anagnosis, fills vectors, drives the real MCP surface and scores the ranked topoi (scripts/dokimasia_beir.clj:1-19)",
+        "The recorded k=10 baseline is scifact/nfcorpus × lexical/semantic/hybrid, with semantic measured on the EXACT linear path because the driver binds mcp/*ann-enabled* false, so a quality number is never an ANN artifact (AGENTS.md:2241-2262)",
+        "A malformed BEIR line raises a structured ex-info rather than being skipped silently (dokimasia.clj:250-256)",
+        "ANN-vs-exact recall is measured by the benchmark drivers in scripts/ (ann_bench2.clj, ann_recall_x1.clj); scratch data lives under the gitignored target/, so no number here is a committed artifact — the committed record is the handoff table",
+        "Attribution was measured the same way (docs/DOGFOOD.md F5): the crawl it replaced cost 18 kb_page + 120 calls = 280 ms at 3,449 hyle and 57 pages + 5,925 calls = 9,140 ms at 11,359 hyle; the index builds in 7.3 ms / 22.6 ms and a WARM ask answers in 10.4 ms / 26.2 ms (steady state 4.1 / 7.8 ms) — the ratios below are computed from those recorded numbers, not quoted from a summary",
+        "Ratios from the recorded F5 numbers (computed here): warm ask ≈ 27× (3.4k) and ≈ 349× (11.4k); first call including the index build ≈ 16× and ≈ 187×; steady-state ≈ 68× and ≈ 1,172×. The log itself summarises the last pair as \"~400× cheaper cold, ~1,200× warm\" using the 11.4k figures (22.6 ms build / 7.8 ms steady)"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "The durable vector tier, WIRED (E5)",
+      "items": [
+        "store.vecstore is a binary durable tier: per-model directories with append-only fp64 segments and a manifest.edn that is the authoritative metadata, torn-tail tolerant (store/vecstore.clj:2-15)",
+        "noema.vecblocks owns the pure binary layout (64-byte self-describing header, bit-exact fp64 round-trip) and deliberately owns NO files: \"the store layer owns files\" (noema/vecblocks.clj:2-18)",
+        "The tier IS wired: store.vectier requires store.vecstore (store/vectier.clj:27-29) and mcp/build-state builds (vectier/file-tier vector-root) from KB_VECTOR_STORE, falling back to the in-memory tier for a test or a bare server (mcp.clj:2417-2424); a fill APPENDS through the tier before the state merge (mcp.clj:558-565) and a boot reads it (mcp.clj:2439-2451). When the tier is durable the EDN sidecar keeps only index metadata",
+        "Its mmap dot kernel is written to be bit-identical to the in-heap kernel, which is what makes a tier swap auditable rather than a silent change of answers (store/vecstore.clj:315-325)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+;; Koine registry — the repo-versioned declaration of WHICH cosmos is reachable from WHICH.
+;;
+;; Shape (read by KB_KOINE_EDN / kb_resolve through knowledgebase.store.koine):
+;;   {<64-lowercase-hex key-id> {:path "…" :policy :default|:allow-all :trust :untrusted|:link}}
+;;
+;; THE KEY-ID IS A 64-HEX CosmosId, NOT A PROJECT NAME. A friendly name is refused AT BOOT
+;; ({:bad-key-id …}) by store.koine/handler-from-config, and store/registry.clj:68 enforces the
+;; same on the host registry. For a local, unverified registry the ids are NAME HASHES, derived by
+;; ONE documented rule (scripts/dogfood_koine_registry.clj --mint <label>):
+;;
+;;     sha256("kosmos-dogfood|<label>")      e.g.  printf 'kosmos-dogfood|kb-dogfood' | sha256sum
+;;
+;; A name hash is NOT a verified key fingerprint: a real CosmosId is SHA-256 over an
+;; algorithm-tagged public key (knowledgebase.cosmos-id). Say so wherever these ids surface.
+;;
+;; PATHS are repo-relative. The generator expands them against the repo root and REFUSES a path
+;; that does not exist — the reader would otherwise register a StaleHandler that fails only at
+;; resolve, so build the store first.
+;;
+;; Another project prefers a fragment in ITS OWN repo over an entry here:
+;;     koine/<key-id>.edn     (one map, same shape, paths relative to THAT repo)
+;; and passes its directory to the generator with --fragments.
+
+{"a2911a08136f55888fcdef5f3902f8b9fda9a5201aa33b40b08b1ad0c006c35b" ; sha256("kosmos-dogfood|kb-dogfood")
+ {:path "target/kb-dogfood/cosmos.edn" :policy :default :trust :untrusted}}

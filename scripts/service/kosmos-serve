@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# kosmos-serve <key-id> — boot the hub for a registered cosmos (exact registry parse)
+set -euo pipefail
+KID="${1:-}"
+[[ "$KID" =~ ^[0-9a-f]{64}$ ]] || { echo "kosmos-serve: not a key-id: $KID" >&2; exit 64; }
+STORE=$(python3 -c "
+import re, sys
+txt = open(sys.argv[1]).read()
+m = re.search('\"' + sys.argv[2] + r'\" *\{([^}]*)\}', txt)
+p = re.search(r':path *\"([^\"]+)\"', m.group(1)) if m else None
+print(p.group(1) if p else '')" "$HOME/.config/kosmos/cosmoi.edn" "$KID")
+[ -n "$STORE" ] && [ -f "$STORE" ] || { echo "kosmos-serve: no registered store for $KID" >&2; exit 65; }
+SOCK="/run/user/$(id -u)/kosmos/$KID.sock"
+mkdir -p "$(dirname "$SOCK")"
+exec "$HOME/apps/hartig/.venv/bin/hartig" --hub --store "$STORE" --socket "$SOCK"

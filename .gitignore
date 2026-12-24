@@ -1,0 +1,49 @@
+# /bin/cosmos is TRACKED (force-added at 1a204d7). A directory exclusion
+# cannot be re-included, so ignore the directory's CONTENTS and re-admit the
+# launcher by file pattern.
+/bin/*
+!/bin/cosmos
+/target/
+/.cpcache/
+/.gradle/
+/build/
+*.class
+/doc/
+/graphify-out/
+
+# Local tooling / IDE state
+/.clj-kondo/
+/.lsp/
+/.nrepl-port
+/kilo.json
+/.kilo/
+
+/usertest/*
+!/usertest/*.py
+!/usertest/*.sh
+!/usertest/*.clj
+/usertest/results/
+/usertest/__pycache__/
+
+/Corpus_Candidates/
+
+# OpenRig disposable work and local runtime projection state.
+/exhaust/
+/.openrig/
+# rig's skill projection, written at seat launch — rig's own files, not this repository's.
+/.agents/
+
+# rig writes these at a codex/claude seat launch — rig's own files, never this repository's.
+/CLAUDE.md
+/.codex/
+/.claude/
+
+# Embedding-vector sidecar: DERIVED data (the 216 MB class at target/kb-dogfood).
+# It must never be committed at ANY path — a root-level KB_COSMOS is one git add away.
+*.noema.edn
+
+# Ordinary junk.
+.DS_Store
+*.swp
+*~
+

@@ -1,0 +1,13 @@
+schema: openrig.project/v0alpha1
+id: knowledgebase
+kind: project
+metadata:
+  name: KnowledgeBase
+install:
+  intent: SPEC.md
+  context:
+    - README.md
+    - docs/WHY.md
+  skills: []
+missions:
+  root: missions

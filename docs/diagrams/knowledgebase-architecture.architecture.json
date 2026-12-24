@@ -1,0 +1,884 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "KnowledgeBase — runtime architecture (source-mapped at b546c15)",
+    "output": "docs/diagrams/knowledgebase-architecture.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/TcdUqkZZZ/kosmos.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "b546c1586bc07106f93e7b903f90ec8321372242"
+    }
+  },
+  "components": [
+    {
+      "id": "agent",
+      "type": "external",
+      "label": "Agent host",
+      "sublabel": "MCP client",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 5,
+          "end_line": 5,
+          "label": "MCP host seam"
+        }
+      ],
+      "pos": [
+        40,
+        304
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "http",
+      "type": "backend",
+      "label": "Streamable-HTTP MCP",
+      "sublabel": "POST + SSE GET",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/transport/http.clj",
+          "line": 214,
+          "end_line": 217,
+          "label": "SSE downstream stream"
+        },
+        {
+          "path": "src/clojure/knowledgebase/transport/http.clj",
+          "line": 65,
+          "end_line": 65,
+          "label": "8 MiB body cap"
+        }
+      ],
+      "pos": [
+        340,
+        70
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "Access gate",
+      "sublabel": "origin guard · bearer token",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/transport/auth.clj",
+          "line": 57,
+          "end_line": 78,
+          "label": "allowed-origin? — ordered BEFORE auth"
+        },
+        {
+          "path": "src/clojure/knowledgebase/transport/auth.clj",
+          "line": 80,
+          "end_line": 95,
+          "label": "constant-time authorized?"
+        },
+        {
+          "path": "src/clojure/knowledgebase/transport/auth.clj",
+          "line": 97,
+          "end_line": 112,
+          "label": "non-loopback bind refused without a token"
+        }
+      ],
+      "pos": [
+        640,
+        70
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "mcp",
+      "type": "backend",
+      "label": "MCP server (stdio)",
+      "sublabel": "JSON-RPC 2.0 · 27 tools",
+      "tag": "composition root",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 11,
+          "end_line": 11,
+          "label": "stdio JSON-RPC"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 2486,
+          "end_line": 2500,
+          "label": "build-state"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 80,
+          "end_line": 86,
+          "label": "tool catalogue: 27 entries"
+        }
+      ],
+      "pos": [
+        340,
+        290
+      ],
+      "size": [
+        200,
+        92
+      ]
+    },
+    {
+      "id": "facade",
+      "type": "backend",
+      "label": "Facade",
+      "sublabel": "pure read ops",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/facade.clj",
+          "line": 414,
+          "end_line": 414,
+          "label": "handle"
+        },
+        {
+          "path": "src/clojure/knowledgebase/facade.clj",
+          "line": 716,
+          "end_line": 720,
+          "label": "optional EDN HTTP serve!"
+        }
+      ],
+      "pos": [
+        640,
+        300
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "cosmos",
+      "type": "backend",
+      "label": "Cosmos",
+      "sublabel": "immutable value",
+      "tag": "incremental indexes",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/cosmos.clj",
+          "line": 19,
+          "end_line": 19,
+          "label": "sorted-map hyle"
+        },
+        {
+          "path": "src/clojure/knowledgebase/cosmos.clj",
+          "line": 27,
+          "end_line": 27,
+          "label": "admit"
+        },
+        {
+          "path": "src/clojure/knowledgebase/cosmos.clj",
+          "line": 62,
+          "end_line": 70,
+          "label": ":federation side map → :koine at load"
+        }
+      ],
+      "pos": [
+        950,
+        300
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "identity",
+      "type": "backend",
+      "label": "Identity & addressing",
+      "sublabel": "topos · ref · spans",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/topos.clj",
+          "line": 9,
+          "end_line": 9,
+          "label": "type|provenance|payload"
+        },
+        {
+          "path": "src/clojure/knowledgebase/ref.clj",
+          "line": 13,
+          "end_line": 17,
+          "label": "local/global/span/selector grammar"
+        },
+        {
+          "path": "src/clojure/knowledgebase/span.clj",
+          "line": 6,
+          "end_line": 6,
+          "label": "an extent is an ADDRESS (@off.len)"
+        }
+      ],
+      "pos": [
+        1260,
+        300
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "koine",
+      "type": "backend",
+      "label": "Koine",
+      "sublabel": "global refs · window · :koine side map",
+      "tag": "→ knowledgebase-federation.html",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/koine.clj",
+          "line": 164,
+          "end_line": 178,
+          "label": "CosmosHandler adapter seam"
+        },
+        {
+          "path": "src/clojure/knowledgebase/koine.clj",
+          "line": 223,
+          "end_line": 229,
+          "label": "the five budgets"
+        },
+        {
+          "path": "src/clojure/knowledgebase/koine.clj",
+          "line": 490,
+          "end_line": 504,
+          "label": "window projection with the :koine side map"
+        }
+      ],
+      "pos": [
+        1270,
+        190
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "identity-gate",
+      "type": "backend",
+      "label": "Identity & access (P1 + P2)",
+      "sublabel": "verified Prosopon · grants",
+      "tag": "gates every mutating call",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 2011,
+          "end_line": 2026,
+          "label": "mutating-call? — what must be signed"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 2028,
+          "end_line": 2038,
+          "label": "effective-actor: the identity gate"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store/principals.clj",
+          "line": 38,
+          "end_line": 45,
+          "label": "KB_PRINCIPALS_EDN → Prosopon table"
+        }
+      ],
+      "pos": [
+        640,
+        180
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "demiourgia",
+      "type": "backend",
+      "label": "Demiourgia",
+      "sublabel": "validated write ops · extents",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/demiourgia.clj",
+          "line": 825,
+          "end_line": 848,
+          "label": "transclude: an extent, validated at mint"
+        },
+        {
+          "path": "src/clojure/knowledgebase/demiourgia.clj",
+          "line": 877,
+          "end_line": 881,
+          "label": "handle"
+        },
+        {
+          "path": "src/clojure/knowledgebase/demiourgia.clj",
+          "line": 9,
+          "end_line": 12,
+          "label": "returns new cosmos value"
+        }
+      ],
+      "pos": [
+        640,
+        480
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "syntagma",
+      "type": "backend",
+      "label": "Syntagma",
+      "sublabel": "arrangements · parent-address",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/syntagma.clj",
+          "line": 24,
+          "end_line": 24,
+          "label": "stable document address"
+        },
+        {
+          "path": "src/clojure/knowledgebase/syntagma.clj",
+          "line": 31,
+          "end_line": 31,
+          "label": "arrangement address"
+        },
+        {
+          "path": "src/clojure/knowledgebase/facade.clj",
+          "line": 558,
+          "end_line": 570,
+          "label": "syntagma.render read"
+        }
+      ],
+      "pos": [
+        950,
+        480
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "dispatch",
+      "type": "backend",
+      "label": "Open dispatch",
+      "sublabel": "render · topos-of",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/dispatch.clj",
+          "line": 21,
+          "end_line": 23,
+          "label": "topos-of multimethod"
+        },
+        {
+          "path": "src/clojure/knowledgebase/dispatch.clj",
+          "line": 112,
+          "end_line": 121,
+          "label": "render multimethod"
+        },
+        {
+          "path": "src/clojure/knowledgebase/dispatch.clj",
+          "line": 126,
+          "end_line": 131,
+          "label": "a relation renders the EXTENT it names"
+        }
+      ],
+      "pos": [
+        1260,
+        480
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "retrieval",
+      "type": "backend",
+      "label": "Retrieval",
+      "sublabel": "zetesis · noema · HNSW",
+      "tag": "→ knowledgebase-retrieval.html",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/zetesis.clj",
+          "line": 104,
+          "end_line": 127,
+          "label": "lexical inverted index"
+        },
+        {
+          "path": "src/clojure/knowledgebase/noema.clj",
+          "line": 130,
+          "end_line": 160,
+          "label": "hybrid fusion"
+        },
+        {
+          "path": "src/clojure/knowledgebase/noema/hnsw.clj",
+          "line": 316,
+          "end_line": 343,
+          "label": "ANN query"
+        }
+      ],
+      "pos": [
+        950,
+        70
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "embedders",
+      "type": "external",
+      "label": "Embedding backends",
+      "sublabel": "Ollama · bundled ONNX",
+      "tag": "→ knowledgebase-retrieval.html",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/transport/noema_client.clj",
+          "line": 29,
+          "end_line": 37,
+          "label": "Ollama default model + URL"
+        },
+        {
+          "path": "src/clojure/knowledgebase/transport/ort.clj",
+          "line": 803,
+          "end_line": 813,
+          "label": "bundled backend / registry selection"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 2656,
+          "end_line": 2659,
+          "label": "the registry build-state injects"
+        }
+      ],
+      "pos": [
+        40,
+        490
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "derived",
+      "type": "database",
+      "label": "Derived serving",
+      "sublabel": "enfilade · vecstore · metadata",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/store/enfilade.clj",
+          "line": 223,
+          "end_line": 238,
+          "label": "artifact cache"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store/metadata.clj",
+          "line": 55,
+          "end_line": 55,
+          "label": "metadata-only cosmos"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store/vecstore.clj",
+          "line": 210,
+          "end_line": 220,
+          "label": "mmap dot kernel"
+        }
+      ],
+      "pos": [
+        340,
+        680
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "durability",
+      "type": "database",
+      "label": "Durability decorators",
+      "sublabel": "atomic · WAL · CAS",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/store/atomic.clj",
+          "line": 39,
+          "end_line": 39,
+          "label": "forced atomic replace"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store/journal.clj",
+          "line": 86,
+          "end_line": 86,
+          "label": "WAL wrapper"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store/cas.clj",
+          "line": 84,
+          "end_line": 84,
+          "label": "CAS store"
+        }
+      ],
+      "pos": [
+        640,
+        680
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "backends",
+      "type": "database",
+      "label": "Apeiron backends",
+      "sublabel": "memory · EDN · Apothiki · SQL · Kubo",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/store/edn.clj",
+          "line": 18,
+          "end_line": 18,
+          "label": "EDN file store"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store/apothiki.clj",
+          "line": 39,
+          "end_line": 39,
+          "label": "content-addressed blocks"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store/sql.clj",
+          "line": 73,
+          "end_line": 73,
+          "label": "SQL store"
+        }
+      ],
+      "pos": [
+        950,
+        680
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "apeiron",
+      "type": "database",
+      "label": "UniverseStore SPI",
+      "sublabel": "snapshot in / out",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/store.clj",
+          "line": 17,
+          "end_line": 17,
+          "label": "protocol"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store.clj",
+          "line": 24,
+          "end_line": 24,
+          "label": "verify-cosmos!"
+        },
+        {
+          "path": "src/clojure/knowledgebase/store.clj",
+          "line": 58,
+          "end_line": 58,
+          "label": "conformance suite"
+        }
+      ],
+      "pos": [
+        1260,
+        680
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "inclusion",
+      "type": "backend",
+      "label": "Inclusion index",
+      "sublabel": "member → arrangement · derived",
+      "tag": "server state only · never in a digest",
+      "sources": [
+        {
+          "path": "src/clojure/knowledgebase/inclusion.clj",
+          "line": 74,
+          "end_line": 110,
+          "label": "derive-index: one O(hyle) pass"
+        },
+        {
+          "path": "src/clojure/knowledgebase/mcp.clj",
+          "line": 973,
+          "end_line": 994,
+          "label": "ensure-inclusion!: identical?-keyed"
+        },
+        {
+          "path": "docs/research/inclusion-design.md",
+          "line": 210,
+          "end_line": 232,
+          "label": "the shape §6 prescribes"
+        }
+      ],
+      "pos": [
+        340,
+        560
+      ],
+      "size": [
+        200,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Inbound trust boundary",
+      "wraps": [
+        "http",
+        "auth"
+      ],
+      "pad": 16
+    },
+    {
+      "kind": "region",
+      "label": "Apeiron adapters — the only file and socket I/O",
+      "wraps": [
+        "derived",
+        "durability",
+        "backends",
+        "apeiron"
+      ],
+      "pad": 16
+    }
+  ],
+  "connections": [
+    {
+      "id": "agent-to-mcp",
+      "from": "agent",
+      "to": "mcp",
+      "label": "stdio JSON-RPC",
+      "variant": "emphasis"
+    },
+    {
+      "id": "agent-to-http",
+      "from": "agent",
+      "to": "http",
+      "label": "streamable HTTP",
+      "variant": "emphasis"
+    },
+    {
+      "id": "http-to-auth",
+      "from": "http",
+      "to": "auth",
+      "label": "Bearer token",
+      "variant": "security"
+    },
+    {
+      "id": "http-to-mcp",
+      "from": "http",
+      "to": "mcp",
+      "label": "build-state"
+    },
+    {
+      "id": "mcp-to-facade",
+      "from": "mcp",
+      "to": "facade",
+      "label": "read tools"
+    },
+    {
+      "id": "mcp-to-demiourgia",
+      "from": "mcp",
+      "to": "demiourgia",
+      "label": "write tools"
+    },
+    {
+      "id": "facade-to-cosmos",
+      "from": "facade",
+      "to": "cosmos",
+      "label": "reads value"
+    },
+    {
+      "id": "demiourgia-to-cosmos",
+      "from": "demiourgia",
+      "to": "cosmos",
+      "label": "returns new cosmos",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "cosmos-to-identity",
+      "from": "cosmos",
+      "to": "identity",
+      "label": "topos identity"
+    },
+    {
+      "id": "koine-to-cosmos",
+      "from": "koine",
+      "to": "cosmos",
+      "label": "window cosmos + :koine side map"
+    },
+    {
+      "id": "mcp-to-identity-gate",
+      "from": "mcp",
+      "to": "identity-gate",
+      "label": "verify (mutating calls)"
+    },
+    {
+      "id": "demiourgia-to-syntagma",
+      "from": "demiourgia",
+      "to": "syntagma",
+      "label": "compose · fork"
+    },
+    {
+      "id": "facade-to-retrieval",
+      "from": "facade",
+      "to": "retrieval",
+      "label": "lexical · semantic"
+    },
+    {
+      "id": "mcp-to-embedders",
+      "from": "mcp",
+      "to": "embedders",
+      "label": "embedding registry",
+      "variant": "dashed"
+    },
+    {
+      "id": "mcp-to-derived",
+      "from": "mcp",
+      "to": "derived",
+      "label": "boot refresh",
+      "variant": "dashed"
+    },
+    {
+      "id": "mcp-to-durability",
+      "from": "mcp",
+      "to": "durability",
+      "label": "KB_WAL · KB_CAS"
+    },
+    {
+      "id": "durability-to-backends",
+      "from": "durability",
+      "to": "backends",
+      "label": "delegates I/O"
+    },
+    {
+      "id": "backends-to-apeiron",
+      "from": "backends",
+      "to": "apeiron",
+      "label": "implements SPI",
+      "variant": "dashed"
+    },
+    {
+      "id": "apeiron-to-dispatch",
+      "from": "apeiron",
+      "to": "dispatch",
+      "label": "verify-cosmos!"
+    },
+    {
+      "id": "mcp-to-inclusion",
+      "from": "mcp",
+      "to": "inclusion",
+      "label": "ensure-inclusion!"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Invariants the build enforces",
+      "items": [
+        "architecture_test: src/ holds no Java; only store/, facade and transport/ prefixes may touch files or sockets; the require-graph must stay acyclic",
+        "The boot boundary must load every datatype that registers a topos-of recipe, or stored records of that kind fall back to :default",
+        "CI pins actions to commit SHAs under permissions: contents: read, and a gating clj-watson github-advisory scan fails the build"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Integrity and durability",
+      "items": [
+        "store/verify-cosmos! re-derives every piece's address with the open topos-of recipe and throws on mismatch; boot and each materialized window run it",
+        "store.atomic/replace-file! forces the temp file, then ATOMIC_MOVE-renames; the parent directory is deliberately not fsynced",
+        "KB_WAL=1 appends one {:gen :op :args} record per write; boot replays the ledger over the last snapshot and drops a torn tail",
+        "KB_CAS=1 refuses a stale snapshot with {:conflict {:expected N :actual M}} under a cross-process file lock",
+        "The SIDE MAPS are now one declaration (`knowledgebase.store.side_maps`): a backend that persisted only what it happened to remember DROPPED `:koine`, `:authority` and `:spans` on every round trip — measured, with a test that gives the declaration teeth (`persisted-keys` / `rebuild-derived` / `undeclared`). Nothing covers a side map, so the obligation is written down once instead of per backend (store/side_maps.clj:1-40)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Access, bounds and egress",
+      "items": [
+        "A non-loopback bind without KB_AUTH_TOKEN is refused before HttpServer/create; a missing or wrong header is 401 before parsing or any state change",
+        "One shared static secret, no per-user identity, no TLS, no rate limiting, no rotation — the honest limits recorded in SECURITY.md; the Koine layer states the same fact in code: \"a shared bearer token is not identity\" (koine.clj:106-108)",
+        "Bodies over KB_MAX_BODY_BYTES (8 MiB) get 413; handlers run on a bounded 16-thread daemon pool",
+        "Content moves outward only through explicit reads: `kb_share` exports the subgraph reachable from a root, and the EXPORT CLOSURE now follows authored references — a share rooted at an EDITION carries its document (demiourgia.clj:201-208, 794), so the receiver's graph is self-contained; omitting `root` exports the whole universe inline and needs all: true. kb_cite emits a citation manifest; redact/message scrubs paths and URLs from errors.",
+        "Cross-cosmos writes are gated by the operator-declared trust tier before any work happens (mcp.clj:1791-1793): an untrusted peer's kb_link refuses {:insufficient-trust …} with no edge written"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Derived data never enters identity",
+      "items": [
+        "Embeddings, the ANN graph and the lexical index ride the <cosmos>.noema.edn sidecar keyed by pinned model id — piece digests never change",
+        "Semantic results are suggestions: kb_similar never creates a link, hybrid exposes component scores, degraded hybrid is flagged",
+        "The zetesis index is cached by cosmos identity (identical?) and invalidated by any write",
+        "Vector fills are chunked (16 texts) with a per-text fallback, so one bad payload cannot roll back its siblings; unembeddable topoi are recorded under [:noema :skipped] and surfaced as :skipped / :skipped-count instead of aborting the batch (mcp.clj:465-508)",
+        "An over-long input is recoverable: the transport halves the slice down to a 500-char floor and then types the failure {:reason :context-length} for the fill path to skip (transport/noema_client.clj:81-99)",
+        "Windowed reads reuse the last enfilade parse: load-dir-cached keys on artifact-fingerprint ([size, mtime-nanos] of spine.edn + links.edn), bounded to one entry, so a rewritten artifact is never served stale (store/enfilade.clj:223-238)",
+        "The inclusion index is the same discipline in a second place: derived in SERVER STATE, `identical?`-keyed on the cosmos value, invalidated by any write, never in a piece/digest and never in the sidecar (inclusion.clj:20-25, mcp.clj:896-917)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Koine — the detail lives in its own map",
+      "items": [
+        "kosmos:<key-id>:<topos> is the GLOBAL form (ref.clj:13-17); resolution is pure and returns a window — a new cosmos value carrying the local pieces plus the fetched remote pieces at their BARE topoi, with a :koine side map of provenance and refusals (koine.clj:403-417)",
+        "Five budgets, each independently enforced — depth 16 / fetches 256 / 8 MB / 2 s / 8 handlers; exhausting ANY one aborts loudly with {:budget-exceeded …}, never a truncated window (koine.clj:201-207)",
+        "DISCLOSURE and TRUST are orthogonal axes: :default denies payload but allows structural metadata; the trust tier (:untrusted < :link) gates cross-cosmos LINK AUTHORING and :allow-all never implies trusted (koine.clj:85-97, 100-131)",
+        "Wired at this revision: kb_resolve in its settled taxonomy — report-only is an UNGATED read, while materialize: true is a GATED write (it merges the window into the served cosmos; mcp.clj:1704-1712, 1889-1904) — plus the resolve-then-link adapter path that pre-resolves a global end and stores its BARE topos (mcp.clj:1759-1800)",
+        "DESIGN-ONLY here: network handlers (transport.koine), DNS TXT discovery, signature verification, signed publications and remote backlinks, the F2d per-requester oracle budget, verified peer identity and grants-as-pieces — see knowledgebase-federation.html for each memo it comes from",
+        "Cross-cosmos refs and TOOLS moved on too: `kb_resolve`'s taxonomy is settled (report-only = ungated read, materialize: true = gated write), and the transport claims exactly ONE protocol revision, 2025-06-18 — the two neighbours are deliberately NOT claimed (mcp.clj:303-321, 2203-2211)",
+        "Fetched bytes are now VERIFIED before admission: every piece a handler returns is re-derived with the repo's single identity oracle (`dispatch/topos-of`), and a piece that does not derive its address is a TYPED refusal in `:refusals` (`:topos-mismatch`, or `:unverifiable` when derivation itself throws) — not admitted, not given provenance, not followed. The refused bytes still count against `:fetches`/`:bytes`, so a lying handler cannot buy a bigger budget (koine.clj:78-98)"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Identity & access (P1) — on the write path",
+      "items": [
+        "knowledgebase.identity is a pure core — a Prosopon (principal), a byte-exact canonical request encoding, and a JDK Ed25519 possession proof — and at this revision it is WIRED: effective-actor derives the actor for every tool call (identity.clj:2-8, 372-392)",
+        "ONE gate at the tool-call choke point: mutating-call? is every demiourgia content write PLUS kb_resolve with materialize: true — a read-shaped tool with a write-shaped request, classified through the single materialize? predicate so the gate and the mutation cannot drift (mcp.clj:2011-2026)",
+        "Once KB_PRINCIPALS_EDN configures principals, an unsigned mutating call is refused {:unauthenticated {:op …}}; an unsigned READ is tolerated as :anonymous; a PRESENT envelope is ALWAYS verified and never downgraded; a signature minted for another channel refuses {:transport-mismatch …}; the nonce is recorded only AFTER verification (mcp.clj:2028-2038, 1477-1498)",
+        "Deliberately ungated: kb_persist (a flush of state that was already authorized when written) and kb_embed (derived vector data). With NO principals configured the dev path is byte-identical — one implicit :anonymous principal, unsigned writes (mcp.clj:1537-1538, 1549-1550)",
+        "The initialize params \"requester\" is GONE: a declared requester grants nothing, so the VERIFIED actor replaces it, and the Koine provenance carries :on-behalf-of beside :requester (mcp.clj:2388-2391, koine.clj:424-439)",
+        "P2 landed on the LOCAL surface only: a grant is an ordinary `:grant` piece (admitted with kb_admit, revoked by superseding with kb_fork), the verb axis is mutating-call?, and the decision is per grantee — `knowledgebase.grant` + one gate in `call-tool` (grant.clj:1-46, mcp.clj:2125-2148)",
+        "NOT here, and deliberately: the `cosmos` CLI is design input only (docs/research/cli-design.md) — `knowledgebase.store.session` and `knowledgebase.authority` do not exist, and nothing on this map may imply they do",
+        "The AUTHOR is now derived: `attribute-author` takes the author from the VERIFIED principal — a contradicting claim refuses with {:demiourgos-mismatch} naming the claim AND the truth, a supplied `:key` is compared against the verified key-id (and never stored in the piece, because the default recipe digests `(:key demiourgos)`, so a key in a piece would MOVE its address), and with no principals configured the claim stands exactly as before (mcp.clj:2194-2265)",
+        "Consequence worth stating plainly: with principals configured an UNATTRIBUTED piece stops being possible — the signature is what names the maker (mcp.clj:2194-2230)"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "The extent rule: a live span kind, one retired tool",
+      "items": [
+        "kb_span is RETIRED (the catalogue is 27 tools): kb_transclude takes `source` = a whole-piece topos OR an extent `<topos>@off.len`, and the extent is VALIDATED at mint — an out-of-range or missing end refuses and nothing is written (mcp.clj:187-192, demiourgia.clj:825-848)",
+        "A spanned participation mints NO span piece: the RELATION names its source and its extent, and its ADDRESS commits to that extent — methexis-topos(source, off, len) = sha256(\"methexis|<source>|<off>|<len>\"), while the whole-piece spelling `methexis|<source>` is unchanged, so every existing participation keeps its address (cosmos.clj:457-472, 474-486)",
+        "A span's own address no longer carries its text: sha256(\"span|<source>|<off>|<len>\"). The text was redundant (the source is content-addressed) and it was exactly what made a REMOTE extent unnameable without fetching a payload — contradicting the Koine rule that authoring a link must not require a payload (span.clj:101-118)",
+        "Offsets are UTF-8 bytes into the source's VISIBLE text — `dispatch/render`, so an ingested block's envelope is never addressed — and a split character or a bad range is refused (span.clj:6-19, 73-96)",
+        "The span KIND is LIVE: a `kb_link` end spelled `<topos>@off.len` is bounds-checked (`span/valid-bounds?`) and MATERIALIZED into a span piece (`resolve-ref`, `create-spans?` defaults TRUE — demiourgia.clj:162-203), and `admit` maintains the `:spans` index for it (cosmos.clj:23, 37-38). What the collapse removed is the standalone `kb_span` TOOL, whose capability folded into `kb_transclude`: nothing on the TRANSCLUSION path mints a span piece — the relation names its source and its extent (mcp.clj:187-192). Since 2026-10-16 the TOOL SURFACE no longer READS that index either: `kb_spans` answers which extents of a source are quoted, and by which holders, from the RELATION RECORDS (`relations-of`/`holders-of`, facade.clj:464-479) — its own description says 'no index to fall out of step' — so the index is maintained but has no tool-surface reader. The ruling's migration tool drops LEGACY span pieces and empties the index for pre-ruling stores (store/extent_rekey.clj:1-30)."
+      ]
+    }
+  ]
+}

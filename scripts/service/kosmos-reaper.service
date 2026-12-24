@@ -1,0 +1,5 @@
+[Unit]
+Description=Park idle kosmos hubs
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/kosmos-reaper

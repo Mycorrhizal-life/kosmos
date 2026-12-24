@@ -1,0 +1,7 @@
+[Unit]
+Description=Kosmos idle reaper (5min)
+[Timer]
+OnActiveSec=60
+OnUnitActiveSec=300
+[Install]
+WantedBy=timers.target
